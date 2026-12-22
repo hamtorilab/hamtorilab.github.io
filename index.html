@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026·2027 월세 세액공제 계산기 | 연말정산 예상 환급액 간편 계산</title>
+<meta name="description" content="연봉(총급여)과 월세만 넣으면 2026년 귀속 월세 세액공제 예상액을 바로 계산합니다. 2027년 개정안(한도 1,400만 원·청년 17%)과 나란히 비교하고, 내가 놓친 요건까지 한 번에 점검하세요.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232f6df6'/%3E%3Ctext x='16' y='23' font-size='18' font-family='-apple-system,sans-serif' font-weight='700' text-anchor='middle' fill='white'%3E%E2%82%A9%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#2f6df6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="2026·2027 월세 세액공제 & 연말정산 간편 계산기">
+<meta property="og:description" content="총급여와 월세만 입력하면 예상 세액공제액·월 환산 절세액·부족한 조건을 바로 확인할 수 있습니다.">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --bg:#f2f5fa;
+    --bg-grad-1:#e8effc;
+    --bg-grad-2:#f7f4ee;
+    --card:#ffffff;
+    --card-2:#f8fafd;
+    --ink:#0e1729;
+    --ink-2:#33415c;
+    --muted:#68758d;
+    --line:#e3e9f2;
+    --line-strong:#cfd9e8;
+    --brand:#2f6df6;
+    --brand-ink:#1b4fce;
+    --brand-soft:#eaf1ff;
+    --green:#0b8f5c;
+    --green-soft:#e7f7ef;
+    --amber:#a96208;
+    --amber-soft:#fdf3e2;
+    --red:#c02626;
+    --red-soft:#fdecec;
+    --shadow:0 1px 2px rgba(16,32,64,.04), 0 12px 28px -12px rgba(16,32,64,.16);
+    --shadow-lg:0 2px 6px rgba(16,32,64,.05), 0 24px 48px -24px rgba(16,32,64,.28);
+    --radius:18px;
+    --radius-sm:12px;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#080d17;
+      --bg-grad-1:#0d1a30;
+      --bg-grad-2:#161a22;
+      --card:#111a2a;
+      --card-2:#16202f;
+      --ink:#e9eff9;
+      --ink-2:#c3cfdf;
+      --muted:#94a3b8;
+      --line:#1f2c40;
+      --line-strong:#2c3b52;
+      --brand:#6b95ff;
+      --brand-ink:#9cb8ff;
+      --brand-soft:#17233b;
+      --green:#43cf95;
+      --green-soft:#102a21;
+      --amber:#f2bd6b;
+      --amber-soft:#2a2113;
+      --red:#ff8686;
+      --red-soft:#2a1717;
+      --shadow:0 1px 2px rgba(0,0,0,.3), 0 16px 32px -16px rgba(0,0,0,.7);
+      --shadow-lg:0 2px 8px rgba(0,0,0,.4), 0 28px 56px -28px rgba(0,0,0,.85);
+      color-scheme: dark;
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",Roboto,sans-serif;
+    background:
+      radial-gradient(1100px 520px at 12% -8%, var(--bg-grad-1), transparent 62%),
+      radial-gradient(900px 460px at 92% 2%, var(--bg-grad-2), transparent 58%),
+      var(--bg);
+    color:var(--ink);
+    line-height:1.6;
+    letter-spacing:-0.01em;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{width:100%;max-width:1024px;margin:0 auto;padding:20px 16px 56px}
+  .wrap > *{min-width:0}
+
+  /* ---------- calculator nav ---------- */
+  .toolnav{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+  .toolnav a{
+    display:inline-flex;align-items:center;font-size:12px;font-weight:750;text-decoration:none;
+    color:var(--ink-2);background:var(--card);border:1px solid var(--line);
+    padding:7px 11px;border-radius:999px;white-space:nowrap;letter-spacing:-0.01em;
+  }
+  .toolnav a:hover{border-color:var(--brand);color:var(--brand-ink)}
+  .toolnav a[aria-current="page"]{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:800}
+
+  /* ---------- top bar ---------- */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 2px 18px}
+  .brandmark{display:flex;align-items:center;gap:9px;font-weight:800;font-size:14px;letter-spacing:-0.02em}
+  .brandmark .dot{
+    width:26px;height:26px;border-radius:9px;
+    background:linear-gradient(140deg,var(--brand),#7aa2ff);
+    display:grid;place-items:center;color:#fff;font-size:13px;font-weight:900;
+    box-shadow:0 4px 12px -2px rgba(47,109,246,.5);
+  }
+  .brandmark span.sub{font-weight:600;color:var(--muted);letter-spacing:0}
+  .pill{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:12px;font-weight:700;color:var(--brand-ink);
+    background:var(--brand-soft);border:1px solid var(--line);
+    padding:6px 11px;border-radius:999px;white-space:nowrap;
+  }
+  .pill.green{color:var(--green);background:var(--green-soft)}
+
+  /* ---------- hero ---------- */
+  header.hero{padding:6px 2px 22px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:7px;
+    font-size:12px;font-weight:800;color:var(--brand-ink);
+    background:var(--brand-soft);border:1px solid var(--line);
+    padding:6px 12px;border-radius:999px;margin-bottom:14px;
+  }
+  h1{
+    font-size:clamp(26px,5.4vw,42px);
+    line-height:1.22;margin:0 0 12px;letter-spacing:-0.035em;font-weight:850;
+  }
+  h1 .accent{
+    background:linear-gradient(100deg,#1f4fdc 10%,#5c46e2 90%);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:transparent;
+  }
+  @media (prefers-color-scheme: dark){
+    h1 .accent{background-image:linear-gradient(100deg,#8fb0ff,#c0aaff 90%)}
+  }
+  .lede{margin:0;color:var(--muted);font-size:15.5px;max-width:58ch}
+  .meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+
+  /* ---------- layout ---------- */
+  .grid{display:grid;gap:16px;grid-template-columns:1fr}
+  @media (min-width:900px){
+    .grid{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:start;gap:20px}
+  }
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:18px;
+  }
+  .card.tight{padding:16px}
+  .card h2{font-size:14.5px;margin:0 0 14px;letter-spacing:-0.02em;font-weight:800;display:flex;align-items:center;gap:8px}
+  .card h2 .num{
+    display:inline-grid;place-items:center;width:20px;height:20px;border-radius:7px;
+    background:var(--brand-soft);color:var(--brand-ink);font-size:11.5px;font-weight:900;
+  }
+  .hint{font-size:12.5px;color:var(--muted)}
+
+  /* ---------- inputs ---------- */
+  .field{margin-bottom:16px}
+  .field:last-child{margin-bottom:0}
+  .field > label,.field .flabel{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    font-size:13px;font-weight:700;color:var(--ink-2);margin-bottom:7px;
+  }
+  .field .flabel .unit{font-weight:600;color:var(--muted);font-size:11.5px}
+  .inputbox{
+    display:flex;align-items:center;gap:8px;
+    background:var(--card-2);border:1px solid var(--line-strong);border-radius:var(--radius-sm);
+    padding:0 12px;transition:border-color .15s, box-shadow .15s, background .15s;
+  }
+  .inputbox:focus-within{
+    border-color:var(--brand);background:var(--card);
+    box-shadow:0 0 0 4px color-mix(in srgb, var(--brand) 16%, transparent);
+  }
+  .inputbox input{
+    flex:1 1 auto;min-width:0;width:100%;
+    border:0;outline:0;background:transparent;color:var(--ink);
+    font:inherit;font-size:18px;font-weight:750;letter-spacing:-0.02em;
+    padding:11px 0;appearance:textfield;-moz-appearance:textfield;
+  }
+  .inputbox input::-webkit-outer-spin-button,
+  .inputbox input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .inputbox input::placeholder{color:var(--muted);font-weight:600;opacity:.65}
+  .inputbox .suffix{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--muted)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .stepper{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px;margin-top:8px}
+  .stepper button{
+    font:inherit;font-size:12px;font-weight:700;color:var(--ink-2);cursor:pointer;
+    background:var(--card-2);border:1px solid var(--line);border-radius:9px;padding:7px 0;
+    transition:all .13s;
+  }
+  .stepper button:hover{border-color:var(--brand);color:var(--brand-ink);background:var(--brand-soft)}
+  .stepper button:active{transform:scale(.97)}
+
+  .check{
+    display:flex;align-items:flex-start;gap:10px;cursor:pointer;
+    font-size:13px;color:var(--ink-2);line-height:1.5;
+  }
+  .check input{
+    appearance:none;-webkit-appearance:none;flex:0 0 auto;
+    width:19px;height:19px;margin:1px 0 0;border-radius:6px;
+    border:1.6px solid var(--line-strong);background:var(--card);
+    cursor:pointer;transition:all .14s;position:relative;
+  }
+  .check input:checked{background:var(--brand);border-color:var(--brand)}
+  .check input:checked::after{
+    content:"";position:absolute;left:5.5px;top:1.8px;
+    width:5px;height:10px;border:solid #fff;border-width:0 2.2px 2.2px 0;
+    transform:rotate(43deg);
+  }
+  .check input:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+  .check b{font-weight:700;color:var(--ink)}
+
+  .fee-box{margin-top:10px;padding:12px;border-radius:var(--radius-sm);background:var(--amber-soft);border:1px solid var(--line)}
+  .fee-box .hint{color:var(--amber);font-weight:600}
+  [hidden]{display:none !important}
+
+  /* ---------- toggle ---------- */
+  .toggle-row{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:12px 14px;border-radius:14px;
+    background:linear-gradient(120deg,var(--brand-soft),color-mix(in srgb,var(--brand-soft) 40%, var(--card)));
+    border:1px solid var(--line);margin-bottom:16px;
+  }
+  .toggle-row .t-copy{min-width:0}
+  .toggle-row .t-title{font-size:13px;font-weight:800;display:block;letter-spacing:-0.02em}
+  .toggle-row .t-sub{font-size:11.5px;color:var(--muted);display:block;line-height:1.45}
+  .switch{position:relative;flex:0 0 auto;width:48px;height:28px}
+  .switch input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;z-index:2;width:100%;height:100%}
+  .switch .track{
+    position:absolute;inset:0;border-radius:999px;background:var(--line-strong);
+    transition:background .18s;pointer-events:none;
+  }
+  .switch .track::after{
+    content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;
+    background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .18s;
+  }
+  .switch input:checked + .track{background:var(--brand)}
+  .switch input:checked + .track::after{transform:translateX(20px)}
+  .switch input:focus-visible + .track{outline:2px solid var(--brand);outline-offset:2px}
+
+  /* ---------- result ---------- */
+  .result{position:relative;overflow:hidden}
+  .result::before{
+    content:"";position:absolute;inset:0 0 auto 0;height:3px;
+    background:linear-gradient(90deg,var(--brand),#8a6bff 45%,#12a594);
+  }
+  .res-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+  .res-head .label{font-size:13px;font-weight:750;color:var(--muted)}
+  .badge{
+    display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;
+    padding:5px 10px;border-radius:999px;background:var(--brand-soft);color:var(--brand-ink);
+    border:1px solid var(--line);white-space:nowrap;
+  }
+  .amount{
+    font-size:clamp(34px,8.6vw,52px);font-weight:880;letter-spacing:-0.05em;line-height:1.1;
+    margin:2px 0 2px;font-variant-numeric:tabular-nums;
+  }
+  .amount small{font-size:.42em;font-weight:800;margin-left:4px;color:var(--muted);letter-spacing:0}
+  .amount.zero{color:var(--muted)}
+  .formula{
+    font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;
+    padding:9px 11px;border-radius:10px;background:var(--card-2);border:1px dashed var(--line-strong);
+    margin:12px 0 14px;line-height:1.55;
+  }
+  .formula b{color:var(--ink-2);font-weight:750}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .stat{
+    background:var(--card-2);border:1px solid var(--line);border-radius:13px;padding:11px 12px;min-width:0;
+  }
+  .stat .k{font-size:11.5px;color:var(--muted);font-weight:650;display:block;margin-bottom:2px}
+  .stat .v{font-size:16px;font-weight:820;letter-spacing:-0.03em;font-variant-numeric:tabular-nums;display:block;white-space:nowrap}
+  .stat .v em{font-style:normal;font-size:11.5px;font-weight:700;color:var(--muted);margin-left:2px}
+
+  .bar-wrap{margin-top:14px}
+  .bar-top{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:6px;gap:8px}
+  .bar{height:9px;border-radius:999px;background:var(--card-2);border:1px solid var(--line);overflow:hidden}
+  .bar > i{
+    display:block;height:100%;width:1%;border-radius:999px;
+    background:linear-gradient(90deg,var(--brand),#12a594);
+    transition:width .35s cubic-bezier(.2,.7,.2,1);
+  }
+  .bar > i.full{background:linear-gradient(90deg,#f0a23c,#e2683f)}
+
+  /* ---------- compare ---------- */
+  .compare{margin-top:16px}
+  .cmp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .cmp{
+    border:1px solid var(--line);border-radius:14px;padding:13px;background:var(--card-2);min-width:0;
+  }
+  .cmp.now{border-color:color-mix(in srgb,var(--brand) 45%, var(--line))}
+  .cmp.next{border-color:color-mix(in srgb,#12a594 45%, var(--line));background:linear-gradient(160deg,var(--green-soft),var(--card-2))}
+  .cmp .yr{font-size:11.5px;font-weight:800;color:var(--muted);display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+  .cmp .yr .tag{font-size:10px;font-weight:800;padding:2px 6px;border-radius:5px;background:var(--brand);color:#fff}
+  .cmp.next .yr .tag{background:#0f9d74}
+  .cmp .amt{font-size:clamp(19px,4.6vw,25px);font-weight:850;letter-spacing:-0.04em;margin:4px 0 1px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .cmp .sub{font-size:11.5px;color:var(--muted);font-weight:600;line-height:1.45}
+  .delta{
+    margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    background:var(--green-soft);border:1px solid var(--line);border-radius:12px;padding:10px 13px;
+    font-size:13px;font-weight:750;color:var(--green);
+  }
+  .delta b{font-size:15.5px;font-weight:880;letter-spacing:-0.03em;font-variant-numeric:tabular-nums}
+  .delta.minus{background:var(--red-soft);color:var(--red)}
+  .delta.same{background:var(--card-2);color:var(--muted)}
+  .note{
+    font-size:11.5px;color:var(--muted);line-height:1.6;margin:10px 0 0;
+    padding-left:10px;border-left:2px solid var(--line-strong);
+  }
+
+  /* ---------- checklist ---------- */
+  .checklist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .checklist li{
+    display:flex;gap:10px;align-items:flex-start;
+    font-size:12.8px;line-height:1.55;padding:10px 12px;border-radius:11px;
+    background:var(--card-2);border:1px solid var(--line);
+  }
+  .checklist li .ico{flex:0 0 auto;font-size:13px;line-height:1.4;width:16px;text-align:center}
+  .checklist li.warn{background:var(--amber-soft);border-color:color-mix(in srgb,var(--amber) 26%, var(--line))}
+  .checklist li.warn .ico{color:var(--amber)}
+  .checklist li.bad{background:var(--red-soft);border-color:color-mix(in srgb,var(--red) 26%, var(--line))}
+  .checklist li.bad .ico{color:var(--red)}
+  .checklist li.ok{background:var(--green-soft);border-color:color-mix(in srgb,var(--green) 24%, var(--line))}
+  .checklist li.ok .ico{color:var(--green)}
+  .checklist li.todo .ico{color:var(--muted);font-weight:800}
+  .checklist li.todo{background:var(--card-2)}
+  .checklist li i{font-style:normal;color:var(--muted)}
+  .checklist li b{font-weight:800}
+
+  .actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .btn{
+    font:inherit;font-size:13px;font-weight:750;cursor:pointer;
+    border-radius:11px;padding:10px 15px;border:1px solid var(--line-strong);
+    background:var(--card-2);color:var(--ink-2);transition:all .14s;
+  }
+  .btn:hover{border-color:var(--brand);color:var(--brand-ink)}
+  .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 8px 18px -10px rgba(47,109,246,.9)}
+  .btn primary:hover{filter:brightness(1.05)}
+  .btn:active{transform:translateY(1px)}
+
+  /* ---------- quick reference ---------- */
+  .quick{display:grid;gap:6px}
+  .quick .q{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:8px 11px;border-radius:10px;background:var(--card-2);border:1px solid var(--line);
+    font-size:12.6px;color:var(--ink-2);
+  }
+  .quick .q .qv{font-weight:820;font-variant-numeric:tabular-nums;letter-spacing:-0.02em;white-space:nowrap}
+  .quick .q.me{background:var(--brand-soft);border-color:color-mix(in srgb,var(--brand) 40%, var(--line));color:var(--brand-ink)}
+  .quick .q.me .qv{color:var(--brand-ink)}
+  .quick .q .tag{font-size:10px;font-weight:800;padding:2px 5px;border-radius:4px;background:var(--brand);color:#fff;margin-left:5px}
+
+  /* ---------- ad slots ---------- */
+  .ad{
+    margin:18px 0;border:1px dashed var(--line-strong);border-radius:14px;
+    background:repeating-linear-gradient(135deg, color-mix(in srgb,var(--card-2) 92%, transparent) 0 12px, transparent 12px 24px);
+    padding:16px 14px;text-align:center;min-height:96px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  }
+  .ad .ad-label{font-size:9.5px;font-weight:800;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;opacity:.8}
+  .ad .ad-ph{font-size:12px;color:var(--muted);font-weight:600}
+  /* 실제 애드센스 삽입 위치: <ins class="adsbygoogle" ...> 를 이 .ad 안에 넣고 위 두 줄을 지웁니다. */
+
+  /* ---------- content sections ---------- */
+  section.block{margin-top:16px}
+  .prose{font-size:13.8px;color:var(--ink-2)}
+  .prose h2{font-size:16px;margin:0 0 10px;letter-spacing:-0.025em;font-weight:820;display:block}
+  .prose h3{font-size:13.8px;margin:16px 0 6px;font-weight:800;color:var(--ink)}
+  .prose p{margin:0 0 10px}
+  .prose ul{margin:0 0 10px;padding-left:18px;color:var(--ink-2)}
+  .prose li{margin-bottom:5px}
+  .prose a{color:var(--brand-ink);font-weight:700;text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--brand) 35%, transparent)}
+  .prose a:hover{border-bottom-color:var(--brand)}
+  .specs{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:10px 0 14px}
+  .spec{background:var(--card);padding:10px 13px;display:grid;gap:3px}
+  .spec .sk{font-size:12.4px;font-weight:820;color:var(--ink);letter-spacing:-0.02em}
+  .spec .sv{font-size:12.5px;color:var(--ink-2);display:flex;gap:8px;line-height:1.5}
+  .spec .sv em{flex:0 0 42px;font-style:normal;font-size:10.5px;font-weight:850;color:var(--muted);padding-top:3px;letter-spacing:0}
+  .spec .sv b{font-weight:800}
+  @media (min-width:640px){
+    .spec{grid-template-columns:120px 1fr 1fr;align-items:start;gap:12px}
+    .spec .sk{padding-top:2px}
+  }
+
+  details.faq{border:1px solid var(--line);border-radius:12px;background:var(--card-2);margin-bottom:8px;overflow:hidden}
+  details summary{list-style:none}
+  details summary::-webkit-details-marker{display:none}
+  details.mini summary::after{
+    content:"▾";display:inline-block;margin-left:6px;font-size:11px;color:var(--muted);
+    transition:transform .15s;
+  }
+  details.mini[open] summary::after{transform:rotate(180deg)}
+  details.faq summary{
+    list-style:none;cursor:pointer;padding:12px 14px;font-size:13.2px;font-weight:750;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+  }
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary::after{content:"+";font-size:16px;font-weight:800;color:var(--muted);transition:transform .15s}
+  details.faq[open] summary::after{transform:rotate(45deg)}
+  details.faq .a{padding:0 14px 13px;font-size:12.8px;color:var(--ink-2);line-height:1.65}
+
+  .src{font-size:11.8px;color:var(--muted);line-height:1.75}
+  .src li{margin-bottom:3px}
+  .cta{
+    display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;
+    margin-top:16px;padding:16px;border-radius:16px;
+    background:linear-gradient(120deg,var(--brand-soft),color-mix(in srgb,#12a594 10%, var(--card)));
+    border:1px solid var(--line);
+  }
+  .cta p{margin:0;font-size:13px;font-weight:750;color:var(--ink)}
+  .cta a{
+    display:inline-flex;align-items:center;gap:6px;font-size:12.8px;font-weight:800;text-decoration:none;
+    color:#fff;background:var(--brand);padding:9px 14px;border-radius:10px;white-space:nowrap;
+    box-shadow:0 10px 20px -12px rgba(47,109,246,.95);
+  }
+  footer{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);line-height:1.7}
+  footer p{margin:0 0 4px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+  @media (max-width:420px){
+    .wrap{padding:14px 13px 44px}
+    .card{padding:15px;border-radius:16px}
+    .stats{grid-template-columns:1fr 1fr}
+    .stat .v{font-size:14.6px}
+    .cmp-grid{grid-template-columns:1fr 1fr}
+    .cmp{padding:11px}
+    .topbar{padding-bottom:12px}
+    .brandmark span.sub{display:none}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;animation:none !important}
+  }
+</style>
+</head>
+<body>
+<noscript><div style="background:#fdf3e2;color:#7a4a06;padding:12px 16px;text-align:center;font-size:13px;font-weight:700;border-bottom:1px solid #f0dcb8">
+  계산기를 쓰려면 브라우저에서 자바스크립트를 허용해 주세요. 아래 본문에서 기준과 요건은 그대로 확인할 수 있습니다.</div></noscript>
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="brandmark">
+      <span class="dot">₩</span>
+      <span>알뜰살뜰 계산기</span>
+      <span class="sub">볼빵빵 햄토리</span>
+    </div>
+    <span class="pill green">● 무료 · 설치 없음</span>
+  </div>
+
+  <nav class="toolnav" aria-label="계산기 바로가기">
+    <a href="https://hamtorilab.github.io/" aria-current="page">월세 세액공제</a>
+    <a href="https://hamtorilab.github.io/year-end/">연말정산 3종</a>
+    <a href="https://hamtorilab.github.io/dependent/">인적공제 몰아주기</a>
+    <a href="https://hamtorilab.github.io/refund-33/">3.3% 환급</a>
+  </nav>
+
+  <header class="hero">
+    <span class="eyebrow">🧾 2026년 귀속 연말정산</span>
+    <h1>월세 세액공제,<br>나는 <span class="accent">얼마</span> 돌려받을까?</h1>
+    <p class="lede">연봉(총급여)과 월세만 넣으면 끝. 2026년 귀속 예상 세액공제액을 바로 계산하고,
+      2027년 개정안(한도 1,400만 원·청년 17%)과 나란히 비교해 보세요.</p>
+    <div class="meta-row">
+      <span class="pill">국세청 기준 · 2026-12-12 확인</span>
+      <span class="pill">조세특례제한법 제95조의2</span>
+      <span class="pill">최대 170만 원</span>
+    </div>
+  </header>
+
+  <div class="ad" aria-hidden="true">
+    <span class="ad-label">Advertisement</span>
+    <span class="ad-ph">애드센스 광고 영역 (728×90 / 320×100 반응형)</span>
+  </div>
+
+  <div class="grid">
+
+    <!-- ================= INPUT ================= -->
+    <div class="card">
+      <h2><span class="num">1</span>내 조건 입력</h2>
+
+      <div class="toggle-row">
+        <div class="t-copy">
+          <span class="t-title">2027년 개정안과 비교하기</span>
+          <span class="t-sub">올해(2026 귀속) vs 내년(2027 귀속) 예상액</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="cmpToggle" aria-label="2027년 개정안과 비교하기">
+          <span class="track"></span>
+        </label>
+      </div>
+
+      <div class="field">
+        <label for="salary">총급여 (연봉)</label>
+        <div class="inputbox">
+          <input id="salary" type="number" inputmode="numeric" value="5000" min="0" max="20000" step="100" placeholder="5000" aria-describedby="salaryHint">
+          <span class="suffix">만원</span>
+        </div>
+        <div class="hint" id="salaryHint" style="margin-top:6px">2026년 근로소득 총급여액 · 8,000만 원 초과 시 대상 아님</div>
+      </div>
+
+      <div class="field">
+        <div class="flabel"><span>한 달 월세</span><span class="unit">관리비 제외</span></div>
+        <div class="inputbox">
+          <input id="rent" type="number" inputmode="numeric" value="60" min="0" max="1000" step="1" placeholder="60" aria-label="한 달 월세(만원)">
+          <span class="suffix">만원</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="months">2026년에 낸 개월 수</label>
+        <div class="inputbox">
+          <input id="months" type="number" inputmode="numeric" value="12" min="0" max="12" step="1" aria-describedby="monthHint">
+          <span class="suffix">개월</span>
+        </div>
+        <div class="stepper" role="group" aria-label="개월 수 빠른 선택">
+          <button type="button" data-months="12">1~12월</button>
+          <button type="button" data-months="6">6개월</button>
+          <button type="button" data-months="3">3개월</button>
+          <button type="button" data-months="1">1개월</button>
+        </div>
+        <div class="hint" id="monthHint" style="margin-top:6px">중간에 이사했거나 입주·퇴거가 있었다면 실제 낸 개월만 넣으세요.</div>
+      </div>
+
+      <div class="field">
+        <label class="check" for="feeIncl">
+          <input type="checkbox" id="feeIncl">
+          <span><b>입력한 금액에 관리비가 포함</b>돼 있어요 <span class="hint">(관리비는 공제 대상이 아니에요)</span></span>
+        </label>
+        <div class="fee-box" id="feeBox" hidden>
+          <div class="flabel" style="margin-bottom:7px"><span>한 달 관리비</span><span class="unit">공제 제외</span></div>
+          <div class="inputbox" style="background:var(--card)">
+            <input id="fee" type="number" inputmode="numeric" value="0" min="0" max="500" step="1" placeholder="0" aria-label="한 달 관리비(만원)">
+            <span class="suffix">만원</span>
+          </div>
+          <div class="hint" style="margin-top:7px">예: 월세 70만 원(관리비 10만 원 포함) → 월세 60만 원으로 계산</div>
+        </div>
+      </div>
+
+      <div class="field" id="ageField" hidden>
+        <label for="age">2027년 기준 만 나이</label>
+        <div class="inputbox">
+          <input id="age" type="number" inputmode="numeric" value="30" min="0" max="120" step="1" placeholder="30" aria-describedby="ageHint">
+          <span class="suffix">세</span>
+        </div>
+        <div class="hint" id="ageHint" style="margin-top:6px">만 15~34세 청년은 2027년부터 소득 구간과 관계없이 17% 적용(개정안)</div>
+      </div>
+
+      <div class="field">
+        <details class="mini">
+          <summary style="cursor:pointer;font-size:13px;font-weight:700;color:var(--ink-2)">고급 · 실제 환급액까지 계산 (선택)</summary>
+          <div style="padding-top:11px">
+            <div class="inputbox">
+              <input id="taxDue" type="number" inputmode="numeric" value="" min="0" step="10" placeholder="예: 120" aria-label="올해 예상 산출세액(만원)">
+              <span class="suffix">만원</span>
+            </div>
+            <div class="hint" style="margin-top:6px">산출세액을 넣으면 세액공제 한도(산출세액)를 반영해 실제 돌려받는 금액을 보여줍니다. 모르면 비워 두세요.</div>
+          </div>
+        </details>
+      </div>
+
+      <div style="border-top:1px solid var(--line);margin:16px 0 14px"></div>
+
+      <div class="flabel" style="margin-bottom:9px">요건 자가 점검 <span class="unit">체크할수록 정확해져요</span></div>
+      <div style="display:grid;gap:9px">
+        <label class="check" for="c1"><input type="checkbox" id="c1" data-cond="house"><span><b>무주택</b> 세대주예요 (2026-12-31 기준)</span></label>
+        <label class="check" for="c2"><input type="checkbox" id="c2" data-cond="move"><span>계약서 주소로 <b>전입신고</b>를 마쳤어요</span></label>
+        <label class="check" for="c3"><input type="checkbox" id="c3" data-cond="size"><span>85㎡ 이하이거나 <b>기준시가 4억 원 이하</b>예요</span></label>
+        <label class="check" for="c4"><input type="checkbox" id="c4" data-cond="name"><span>계약 명의가 <b>본인 또는 배우자</b>예요</span></label>
+        <label class="check" for="c5"><input type="checkbox" id="c5" data-cond="pay"><span>월세를 <b>계좌이체</b>로 내 증빙이 있어요</span></label>
+      </div>
+    </div>
+
+    <!-- ================= RESULT ================= -->
+    <div>
+      <div class="card result" aria-live="polite">
+        <div class="res-head">
+          <span class="label">2026년 귀속 예상 세액공제액</span>
+          <span class="badge" id="rateBadge">공제율 17%</span>
+        </div>
+        <div class="amount" id="amount">0<small>원</small></div>
+        <div class="formula" id="formula">월세 60만 원 × 12개월 = 720만 원 → 17%</div>
+
+        <div class="stats">
+          <div class="stat">
+            <span class="k">월 환산 절세액</span>
+            <span class="v" id="perMonth">0<em>원</em></span>
+          </div>
+          <div class="stat">
+            <span class="k">공제대상 월세</span>
+            <span class="v" id="base">0<em>만원</em></span>
+          </div>
+          <div class="stat">
+            <span class="k">환급 예상액</span>
+            <span class="v" id="refund">0<em>원</em></span>
+          </div>
+          <div class="stat">
+            <span class="k">한도까지 남은 금액</span>
+            <span class="v" id="remain">0<em>만원</em></span>
+          </div>
+        </div>
+
+        <div class="bar-wrap">
+          <div class="bar-top">
+            <span>연간 한도 사용률</span>
+            <span id="barPct">0%</span>
+          </div>
+          <div class="bar"><i id="barFill"></i></div>
+        </div>
+
+        <!-- comparison -->
+        <div class="compare" id="cmpPanel" hidden>
+          <div class="cmp-grid">
+            <div class="cmp now">
+              <div class="yr"><span class="tag">2026</span> 올해 귀속</div>
+              <div class="amt" id="cmpNow">0원</div>
+              <div class="sub" id="cmpNowSub">한도 1,000만 원</div>
+            </div>
+            <div class="cmp next">
+              <div class="yr"><span class="tag">2027</span> 내년 예상</div>
+              <div class="amt" id="cmpNext">0원</div>
+              <div class="sub" id="cmpNextSub">한도 1,400만 원</div>
+            </div>
+          </div>
+          <div class="delta" id="delta">
+            <span>2027년에는 이만큼 더 돌려받아요</span>
+            <b id="deltaVal">+0원</b>
+          </div>
+          <p class="note">2027년 예상치는 2026-12-02 국회를 통과한 조세특례제한법 개정안(한도 1,400만 원, 만 15~34세 청년 17%)을 반영하고,
+            소득 요건(총급여 8,000만 원 이하)과 비청년 공제율(17%/15%)은 현행과 같다고 가정했습니다. 시행령·공포 일정에 따라 달라질 수 있습니다.</p>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn primary" id="copyBtn">결과 복사</button>
+          <button type="button" class="btn" id="resetBtn">초기화</button>
+        </div>
+      </div>
+
+      <div class="card tight" style="margin-top:16px">
+        <h2 style="margin-bottom:10px">월세별 공제액 미리보기 <span class="hint" id="quickRate" style="margin-left:auto;font-weight:600">17%</span></h2>
+        <div class="quick" id="quickGrid"></div>
+        <p class="hint" style="margin:9px 0 0">12개월 납입·현재 소득 구간 기준입니다. 관리비는 제외했습니다.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card tight" style="margin-top:16px">
+    <h2><span class="num">2</span>놓치면 손해인 조건</h2>
+    <ul class="checklist" id="checklist"></ul>
+    <p class="note" style="margin-top:12px">표시된 금액은 <b>세금에서 빼 주는 금액</b>입니다. 이미 낸 세금이 그만큼 줄어 최종 결정세액이 낮아지는 구조라,
+      결정세액이 0원이면 통장에 들어오는 환급액도 없습니다.</p>
+  </div>
+
+  <div class="ad" aria-hidden="true">
+    <span class="ad-label">Advertisement</span>
+    <span class="ad-ph">애드센스 광고 영역 (반응형 디스플레이)</span>
+  </div>
+
+  <!-- ================= CONTENT ================= -->
+  <section class="block card">
+    <div class="prose">
+      <h2>계산기가 쓰는 2026년 귀속 기준</h2>
+      <div class="specs">
+        <div class="spec"><div class="sk">소득 요건</div>
+          <div class="sv"><em>2026</em><span>총급여 <b>8,000만 원 이하</b> (종합소득금액 7,000만 원 초과 제외)</span></div>
+          <div class="sv"><em>2027</em><span>동일</span></div></div>
+        <div class="spec"><div class="sk">공제율</div>
+          <div class="sv"><em>2026</em><span>총급여 5,500만 원 이하 <b>17%</b> · 초과 <b>15%</b></span></div>
+          <div class="sv"><em>2027</em><span>동일 · 청년(만 15~34세)은 <b>17%</b></span></div></div>
+        <div class="spec"><div class="sk">연간 한도</div>
+          <div class="sv"><em>2026</em><span>1,000만 원</span></div>
+          <div class="sv"><em>2027</em><span><b>1,400만 원</b></span></div></div>
+        <div class="spec"><div class="sk">최대 공제액</div>
+          <div class="sv"><em>2026</em><span>170만 원 / 150만 원</span></div>
+          <div class="sv"><em>2027</em><span>238만 원 / 210만 원</span></div></div>
+        <div class="spec"><div class="sk">적용 시점</div>
+          <div class="sv"><em>2026</em><span>2026년에 지급한 월세</span></div>
+          <div class="sv"><em>2027</em><span>2027-01-01 이후 지급분</span></div></div>
+      </div>
+      <p>공제대상 금액은 <b>min(1년간 실제 지급한 월세, 연간 한도)</b>이고, 여기에 공제율을 곱합니다.
+        월세 60만 원 × 12개월 = 720만 원이면 17% 구간에서 <b>122만 4,000원</b>, 15% 구간에서 <b>108만 원</b>입니다.
+        월세 100만 원 × 12개월 = 1,200만 원은 한도 1,000만 원이 적용돼 17% <b>170만 원</b>이 최대입니다.</p>
+
+      <h3>17%인지 15%인지는 총급여로 갈립니다</h3>
+      <p>총급여 5,500만 원 이하면 17%, 5,500만 원 초과~8,000만 원 이하면 15%입니다. 다만 17% 구간이라도
+        <b>종합소득금액이 4,500만 원을 넘으면 15%</b>로 내려가니, 사업소득이나 이자·배당이 큰 해에는 국세청 안내를 확인하세요.
+        맞벌이라도 부부 합산이 아니라 <b>공제받는 근로자 본인 총급여</b>로 판정합니다.</p>
+
+      <h3>관리비는 왜 빼나요</h3>
+      <p>공제 대상은 임대차계약상 <b>월세(임차료)</b>입니다. 관리비·수도광열비·주차비는 임차료가 아니라서 빠집니다.
+        월세 고지서에 관리비가 합쳐 찍혀 있다면 관리비를 빼고 입력해야 실제 공제액과 가까워집니다.</p>
+
+      <h3>어떤 집까지 대상인가</h3>
+      <p>국민주택규모는 <b>85㎡ 이하</b>이고, <b>수도권 및 도시지역 밖은 100㎡ 이하</b>입니다. 면적이 넘더라도
+        <b>계약일 기준 기준시가 4억 원 이하</b>면 대상이 됩니다(면적·기준시가 중 하나만 충족하면 됨). 주거용 오피스텔과 고시원(2017-01-01 이후 임차분)은 포함되고,
+        학교 기숙사는 제외입니다. 오피스텔은 건축물대장상 용도가 주거용인지 계약 전에 확인하세요.</p>
+      <p>가장 흔한 탈락 사유는 <b>전입신고 누락</b>입니다. 계약서 주소와 주민등록 주소가 같아야 하니, 이사 후 전입신고를 미뤘다면 12월 31일 전에 마무리하세요.</p>
+
+      <h3>신청은 서류 3장이면 끝</h3>
+      <ul>
+        <li>주민등록표등본 (정부24 무료 발급)</li>
+        <li>임대차계약증서 사본 (내가 보관한 계약서)</li>
+        <li>월세 지급 증빙 (계좌이체 내역·무통장입금증)</li>
+      </ul>
+      <p>세 가지 모두 <b>국세청 간소화 자료로 제공되지 않아</b> 회사에 직접 내야 합니다. 임대인의 동의나 서명은 필요하지 않습니다.</p>
+
+      <h3>자주 묻는 질문</h3>
+      <details class="faq">
+        <summary>월세를 현금으로 냈는데 증빙이 없어요</summary>
+        <div class="a">임대인의 계좌이체 내역이나 현금영수증이 필요합니다. 임대인이 협조하지 않으면 그해 공제는 어렵고,
+          다음 달부터 계좌이체로 바꿔 증빙을 남기는 편이 안전합니다. 현금영수증을 신용카드 소득공제에 넣으면 월세 세액공제와 중복으로 받을 수는 없습니다.</div>
+      </details>
+      <details class="faq">
+        <summary>전세자금대출 이자 공제와 같이 받을 수 있나요?</summary>
+        <div class="a">네. 반전세처럼 월세를 내면서 주택임차자금 차입금 원리금을 상환한다면 두 공제를 함께 적용할 수 있습니다.</div>
+      </details>
+      <details class="faq">
+        <summary>부모님 집에 살면서 월세를 따로 내면 되나요?</summary>
+        <div class="a">부모님이 주택을 소유한 같은 세대라면 무주택 요건이 깨져 대상이 아닙니다. 세대를 따로 구성하고 실제로 임차한 경우에만 검토할 수 있습니다.</div>
+      </details>
+      <details class="faq">
+        <summary>중간에 이사했어요. 한도는 어떻게 되나요?</summary>
+        <div class="a">이사한 해에는 <b>세대주와 배우자의 월세액을 합산</b>해 연 1,000만 원까지 인정됩니다. 계산기의 개월 수에 실제 낸 기간을 넣으면 됩니다.</div>
+      </details>
+      <details class="faq">
+        <summary>회사 연말정산에서 빠뜨렸어요</summary>
+        <div class="a">5년 안에는 되찾을 수 있습니다. 홈택스 → 세금신고 → 종합소득세 신고 → 근로소득 신고 → 경정청구에서 빠진 월세 공제를 넣고
+          계약서·등본·이체 내역을 첨부하면 됩니다. 세무서는 청구일부터 2개월 안에 결과를 알려야 합니다.</div>
+      </details>
+
+      <h3>같이 보면 좋은 글</h3>
+      <ul>
+        <li><a href="https://hamtorilab.github.io/year-end/" target="_blank" rel="noopener">2026 연말정산 3종 환급 시뮬레이터 — 의료비·신용카드·청약 한 번에 계산</a></li>
+        <li><a href="https://hamtorilab.github.io/dependent/" target="_blank" rel="noopener">2026 연말정산 맞벌이·부양가족 인적공제 절세 계산기 — 누구에게 몰아줄까?</a></li>
+        <li><a href="https://euding.tistory.com/18" target="_blank" rel="noopener">2026년 귀속 월세 세액공제 — 총급여 8,000만 원·공제율 15%/17% 정리</a></li>
+        <li><a href="https://euding.tistory.com/11" target="_blank" rel="noopener">2026년 귀속 연말정산 간소화자료 일괄제공 일정과 동의 방법</a></li>
+      </ul>
+    </div>
+
+    <div class="cta">
+      <p>연말정산 서류 준비, 12월 안에 끝내두면 2월이 편해요.</p>
+      <a href="https://euding.tistory.com/18">월세 세액공제 총정리 보기 →</a>
+    </div>
+  </section>
+
+  <footer>
+    <p><b>이 계산기는 참고용입니다.</b> 국세청 「월세액 세액공제」 안내와 조세특례제한법 제95조의2(2026-12-12 확인)를 기준으로 만들었으며,
+      2027년 수치는 2026-12-02 국회 본회의를 통과한 개정안을 반영한 예상치입니다. 실제 공제액은 회사 연말정산·국세청 심사에 따라 달라질 수 있습니다.</p>
+    <p>볼빵빵 햄토리의 알뜰살뜰 기록 · 문의 euding486@gmail.com</p>
+  </footer>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "2026·2027 월세 세액공제 & 연말정산 간편 계산기",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "총급여와 월세를 입력하면 2026년 귀속 월세 세액공제 예상액과 2027년 개정안 비교, 부족한 요건을 바로 확인할 수 있습니다."
+}
+</script>
+
+<script>
+(function () {
+  "use strict";
+
+  var LIMIT = { y2026: 1000, y2027: 1400 };      // 만원
+  var SALARY_CAP = 8000;                          // 만원
+  var RATE_SPLIT = 5500;                          // 만원
+
+  var $ = function (id) { return document.getElementById(id); };
+  var nf = new Intl.NumberFormat("ko-KR");
+
+  var el = {
+    salary: $("salary"), rent: $("rent"), months: $("months"),
+    feeIncl: $("feeIncl"), feeBox: $("feeBox"), fee: $("fee"),
+    ageField: $("ageField"), age: $("age"), taxDue: $("taxDue"),
+    cmpToggle: $("cmpToggle"), cmpPanel: $("cmpPanel"),
+    amount: $("amount"), formula: $("formula"), rateBadge: $("rateBadge"),
+    perMonth: $("perMonth"), base: $("base"), refund: $("refund"), remain: $("remain"),
+    barPct: $("barPct"), barFill: $("barFill"),
+    cmpNow: $("cmpNow"), cmpNowSub: $("cmpNowSub"),
+    cmpNext: $("cmpNext"), cmpNextSub: $("cmpNextSub"),
+    delta: $("delta"), deltaVal: $("deltaVal"),
+    checklist: $("checklist"),
+    copyBtn: $("copyBtn"), resetBtn: $("resetBtn"),
+    quickGrid: $("quickGrid"), quickRate: $("quickRate")
+  };
+
+  function num(node, fallback) {
+    var v = parseFloat(String(node.value).replace(/[^0-9.]/g, ""));
+    if (!isFinite(v) || v < 0) return fallback;
+    return v;
+  }
+
+  function won(n) { return nf.format(Math.round(n)); }
+
+  // 총급여·나이로 공제율 결정 (2027은 청년 17% 예외)
+  function rateFor(salary, year, age) {
+    if (year === 2027 && age !== null && age >= 15 && age <= 34) return 0.17;
+    return salary <= RATE_SPLIT ? 0.17 : 0.15;
+  }
+
+  function compute(year, salary, monthlyRent, months, limit, age, taxDueMan) {
+    var annualRent = monthlyRent * months;
+    var eligible = salary <= SALARY_CAP;
+    var base = eligible ? Math.min(annualRent, limit) : 0;
+    var rate = rateFor(salary, year, age);
+    var credit = eligible ? base * 10000 * rate : 0;
+    var capped = taxDueMan === null ? credit : Math.min(credit, taxDueMan * 10000);
+    return {
+      annualRent: annualRent,
+      base: base,
+      rate: rate,
+      credit: credit,
+      actual: capped,
+      eligible: eligible,
+      reachedLimit: eligible && annualRent > limit
+    };
+  }
+
+  function render() {
+    var salary = num(el.salary, 0);
+    var monthlyRent = num(el.rent, 0);
+    var months = Math.min(12, num(el.months, 0));
+    var fee = el.feeIncl.checked ? num(el.fee, 0) : 0;
+    if (fee > monthlyRent) fee = monthlyRent;
+    var netRent = Math.max(0, monthlyRent - fee);
+    var ageVal = num(el.age, null);
+    var age = (el.age.value === "" || ageVal === null) ? null : ageVal;
+    var taxDue = el.taxDue.value === "" ? null : num(el.taxDue, null);
+
+    var y26 = compute(2026, salary, netRent, months, LIMIT.y2026, null, taxDue);
+    var y27 = compute(2027, salary, netRent, months, LIMIT.y2027, age, taxDue);
+
+    // ---- main numbers (2026) ----
+    el.amount.innerHTML = won(y26.credit) + "<small>원</small>";
+    el.amount.classList.toggle("zero", y26.credit <= 0);
+    el.rateBadge.textContent = "공제율 " + Math.round(y26.rate * 100) + "%";
+
+    if (!y26.eligible) {
+      el.formula.innerHTML = "총급여 <b>" + won(salary) + "만 원</b>은 기준(8,000만 원)을 넘어 공제 대상이 아닙니다.";
+      el.rateBadge.textContent = "대상 아님";
+    } else if (y26.annualRent <= 0) {
+      el.formula.innerHTML = "월세와 개월 수를 입력하면 계산됩니다. <b>관리비는 공제 대상이 아닙니다.</b>";
+    } else {
+      var f = "월세 <b>" + won(netRent) + "만 원</b> × <b>" + months + "개월</b> = " + won(y26.annualRent) + "만 원";
+      if (fee > 0) f = "관리비 " + won(fee) + "만 원 제외 → " + f;
+      if (y26.reachedLimit) f += " → 한도 1,000만 원 적용";
+      f += " × <b>" + Math.round(y26.rate * 100) + "%</b>";
+      el.formula.innerHTML = f;
+    }
+
+    el.perMonth.innerHTML = won(y26.credit / 12) + "<em>원</em>";
+    el.base.innerHTML = won(y26.base) + "<em>만원</em>";
+    el.refund.innerHTML = won(y26.actual) + "<em>원</em>";
+
+    var remain = Math.max(0, LIMIT.y2026 - y26.annualRent);
+    el.remain.innerHTML = won(remain) + "<em>만원</em>";
+
+    var pct = Math.min(100, (y26.annualRent / LIMIT.y2026) * 100);
+    el.barFill.style.width = (y26.eligible ? Math.max(pct, y26.annualRent > 0 ? 2 : 1) : 0) + "%";
+    el.barFill.classList.toggle("full", y26.annualRent >= LIMIT.y2026);
+    el.barPct.textContent = Math.round(pct) + "%" + (y26.reachedLimit ? " · 한도 도달" : "");
+
+    // ---- comparison ----
+    el.cmpPanel.hidden = !el.cmpToggle.checked;
+    el.ageField.hidden = !el.cmpToggle.checked;
+    if (el.cmpToggle.checked) {
+      el.cmpNow.textContent = won(y26.credit) + "원";
+      var nowSub = "한도 1,000만 원 · " + Math.round(y26.rate * 100) + "%";
+      if (!y26.eligible) nowSub = "소득 요건 초과";
+      el.cmpNowSub.textContent = nowSub;
+
+      el.cmpNext.textContent = won(y27.credit) + "원";
+      var youth = age !== null && age >= 15 && age <= 34;
+      el.cmpNextSub.textContent = "한도 1,400만 원 · " + Math.round(y27.rate * 100) + "%" + (youth ? " (청년)" : "");
+
+      var d = y27.credit - y26.credit;
+      el.delta.classList.toggle("minus", d < 0);
+      el.delta.classList.toggle("same", d === 0);
+      el.deltaVal.textContent = (d > 0 ? "+" : d < 0 ? "−" : "") + won(Math.abs(d)) + "원";
+      el.delta.querySelector("span").textContent = d > 0
+        ? "2027년에는 이만큼 더 돌려받아요"
+        : (d < 0 ? "2027년 예상액이 더 적어요" : "2026년과 차이가 없어요");
+    }
+
+    renderChecklist(y26, salary, netRent, months, fee);
+  }
+
+  function item(cls, ico, html) {
+    return '<li class="' + cls + '"><span class="ico" aria-hidden="true">' + ico + "</span><span>" + html + "</span></li>";
+  }
+
+  function renderChecklist(y26, salary, netRent, months, fee) {
+    var out = [];
+
+    if (!y26.eligible) {
+      out.push(item("bad", "✕", "<b>총급여 " + won(salary) + "만 원</b> — 8,000만 원을 넘어 공제 대상이 아닙니다."));
+    } else {
+      out.push(item("ok", "✓", "총급여 <b>" + won(salary) + "만 원</b> — 8,000만 원 이하, 공제율 <b>" + Math.round(y26.rate * 100) + "%</b> 구간입니다."));
+    }
+
+    if (y26.reachedLimit) {
+      out.push(item("warn", "!", "연간 월세가 <b>1,000만 원 한도</b>를 넘어 초과분은 공제되지 않습니다. 2027년 지급분부터 한도가 1,400만 원으로 올라갑니다."));
+    }
+
+    if (months > 0 && months < 12) {
+      out.push(item("warn", "!", "납입 기간이 <b>" + months + "개월</b>입니다. 12월까지 계속 거주하면 남은 기간만큼 공제액이 더 늘어납니다."));
+    }
+
+    if (fee > 0) {
+      out.push(item("ok", "✓", "관리비 <b>" + won(fee) + "만 원</b>을 제외하고 계산했습니다."));
+    } else if (el.feeIncl.checked) {
+      out.push(item("warn", "!", "관리비 포함에 체크했지만 관리비가 <b>0원</b>입니다. 금액을 넣어 주세요."));
+    }
+
+    var conds = [
+      { id: "c1", bad: "무주택 세대주 요건을 확인하지 않았습니다. 2026-12-31 기준 본인·배우자 모두 무주택이어야 합니다.",
+        ok: "무주택 세대주 요건 충족으로 확인했습니다." },
+      { id: "c2", bad: "전입신고 확인이 필요합니다. 계약서 주소와 주민등록 주소가 다르면 가장 흔한 탈락 사유입니다.",
+        ok: "계약서 주소로 전입신고를 마친 것으로 확인했습니다." },
+      { id: "c3", bad: "대상 주택 요건(85㎡ 이하 또는 기준시가 4억 원 이하)을 확인하지 않았습니다.",
+        ok: "대상 주택 요건(면적 또는 기준시가)을 충족합니다." },
+      { id: "c4", bad: "계약 명의를 확인해 주세요. 본인 또는 기본공제대상자(배우자 등) 명의여야 합니다.",
+        ok: "계약 명의 요건을 충족합니다." },
+      { id: "c5", bad: "지급 증빙을 확인해 주세요. 계좌이체 내역이 가장 확실합니다.",
+        ok: "월세 납부 증빙이 준비되어 있습니다." }
+    ];
+    conds.forEach(function (c) {
+      var box = $(c.id);
+      out.push(box.checked ? item("ok", "✓", c.ok) : item("todo", "•", c.bad));
+    });
+
+    if (el.taxDue.value !== "") {
+      var td = num(el.taxDue, 0);
+      if (y26.credit > td * 10000) {
+        out.push(item("warn", "!", "산출세액(" + won(td) + "만 원)보다 공제액이 커서 실제 환급은 <b>" + won(y26.actual) + "원</b>으로 제한됩니다."));
+      }
+    } else {
+      out.push(item("warn", "!", "결정세액이 이미 0원이라면 돌려받을 세금이 없습니다. 원천징수된 세금이 있는지 확인해 보세요."));
+    }
+
+    out.push(item("ok", "i", "필요 서류는 <b>주민등록표등본·임대차계약서 사본·이체 내역</b> 3가지. 간소화 자료에는 없어 직접 내야 합니다."));
+
+    el.checklist.innerHTML = out.join("");
+    renderQuick(y26, netRent);
+  }
+
+  function renderQuick(y26, netRent) {
+    var rows = [40, 50, 60, 70, 80, 90, 100, 120];
+    var html = rows.map(function (r) {
+      var annual = r * 12;
+      var base = Math.min(annual, LIMIT.y2026);
+      var credit = y26.eligible ? base * 10000 * y26.rate : 0;
+      var limited = annual > LIMIT.y2026;
+      var me = Math.abs(r - netRent) < 0.5;
+      return '<div class="q' + (me ? " me" : "") + '"><span>월세 ' + r + '만 원' + (me ? '<span class="tag">내 조건</span>' : "") +
+        (limited ? ' <span style="color:var(--muted);font-size:11px">한도 적용</span>' : "") +
+        '</span><span class="qv">' + won(credit) + '원</span></div>';
+    }).join("");
+    el.quickGrid.innerHTML = html;
+    el.quickRate.textContent = y26.eligible ? "공제율 " + Math.round(y26.rate * 100) + " · 2026년 귀속" : "소득 요건 초과";
+  }
+
+  // ---- events ----
+  ["salary", "rent", "months", "fee", "age", "taxDue"].forEach(function (id) {
+    el[id].addEventListener("input", render);
+    el[id].addEventListener("change", render);
+  });
+  el.feeIncl.addEventListener("change", function () {
+    el.feeBox.hidden = !el.feeIncl.checked;
+    if (el.feeIncl.checked && el.fee.value === "0") el.fee.value = "";
+    render();
+  });
+  el.cmpToggle.addEventListener("change", render);
+  document.querySelectorAll("[data-cond]").forEach(function (b) {
+    b.addEventListener("change", render);
+  });
+  document.querySelectorAll("[data-months]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      el.months.value = b.getAttribute("data-months");
+      render();
+    });
+  });
+
+  el.months.addEventListener("blur", normalize);
+  el.fee.addEventListener("blur", normalize);
+  function normalize() {
+    var m = num(el.months, 12);
+    el.months.value = Math.min(12, Math.round(m));
+    if (el.feeIncl.checked) {
+      var fv = num(el.fee, 0), rv = num(el.rent, 0);
+      if (fv > rv) el.fee.value = String(rv);
+    }
+    render();
+  }
+
+  el.resetBtn.addEventListener("click", function () {
+    el.salary.value = 5000; el.rent.value = 60; el.months.value = 12;
+    el.fee.value = "0"; el.feeIncl.checked = false; el.feeBox.hidden = true;
+    el.age.value = 30; el.taxDue.value = "";
+    el.cmpToggle.checked = false;
+    document.querySelectorAll("[data-cond]").forEach(function (b) { b.checked = false; });
+    render();
+    el.salary.focus();
+  });
+
+  el.copyBtn.addEventListener("click", function () {
+    var salary = num(el.salary, 0), monthly = num(el.rent, 0), fee = el.feeIncl.checked ? num(el.fee, 0) : 0;
+    var months = Math.min(12, num(el.months, 0));
+    var y26 = compute(2026, salary, Math.max(0, monthly - fee), months, LIMIT.y2026, null, null);
+    var text = "[2026년 귀속 월세 세액공제 예상]\n"
+      + "· 총급여 " + won(salary) + "만 원 / 월세 " + won(Math.max(0, monthly - fee)) + "만 원 × " + months + "개월\n"
+      + "· 예상 세액공제액 " + won(y26.credit) + "원 (공제율 " + Math.round(y26.rate * 100) + "%)\n"
+      + "· 월 환산 " + won(y26.credit / 12) + "원\n"
+      + "계산: euding.tistory.com";
+    var done = function () {
+      var old = el.copyBtn.textContent;
+      el.copyBtn.textContent = "복사됐어요 ✓";
+      setTimeout(function () { el.copyBtn.textContent = old; }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, done);
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta); done();
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

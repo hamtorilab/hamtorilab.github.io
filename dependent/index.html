@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 연말정산 맞벌이·부양가족 인적공제 절세 계산기 | 누구에게 몰아줄까?</title>
+<meta name="description" content="2026년 귀속 연말정산 맞벌이 부부의 부양가족 인적공제를 A에게 몰아줄 때, B에게 몰아줄 때, 나눌 때로 나눠 예상 절세액을 비교합니다. 기본공제 150만 원·경로우대·장애인·부녀자·한부모 추가공제와 지방소득세 포함 한계세율(6.6%~49.5%)을 반영했어요.">
+<link rel="canonical" href="https://hamtorilab.github.io/dependent/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23dc718e'/%3E%3Ctext x='16' y='23' font-size='17' font-family='-apple-system,sans-serif' font-weight='700' text-anchor='middle' fill='white'%3E%E2%82%A9%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#fff7f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a1116" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="2026 연말정산 맞벌이·부양가족 인적공제 절세 계산기">
+<meta property="og:description" content="부양가족 인적공제를 A에게 몰아줄 때·B에게 몰아줄 때·나눌 때의 절세액을 한눈에 비교하고, 최대 몇 만 원 차이인지 확인하세요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hamtorilab.github.io/dependent/">
+<meta property="og:locale" content="ko_KR">
+<style>
+  :root{
+    --bg:#fdf7f9;
+    --bg-grad-1:#ffe9ef;
+    --bg-grad-2:#fff2e6;
+    --card:#ffffff;
+    --card-2:#fff8fa;
+    --ink:#251a1e;
+    --ink-2:#4a3a40;
+    --muted:#877179;
+    --line:#f2e2e7;
+    --line-strong:#e6ced6;
+    --brand:#dc718e;
+    --brand-ink:#b8465f;
+    --brand-soft:#fff0f4;
+    --green:#0b8f5c;
+    --green-soft:#e9f8f0;
+    --amber:#9c6208;
+    --amber-soft:#fdf4e3;
+    --red:#c02626;
+    --red-soft:#fdeded;
+    --shadow:0 1px 2px rgba(80,30,45,.04), 0 12px 28px -14px rgba(120,50,70,.18);
+    --shadow-lg:0 2px 6px rgba(80,30,45,.05), 0 22px 44px -22px rgba(120,50,70,.28);
+    --radius:18px;
+    --radius-sm:12px;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#140e12;
+      --bg-grad-1:#2a1620;
+      --bg-grad-2:#241a13;
+      --card:#1d151b;
+      --card-2:#251a21;
+      --ink:#f6ecef;
+      --ink-2:#ddc9d0;
+      --muted:#ab939c;
+      --line:#33232b;
+      --line-strong:#472f3a;
+      --brand:#f18aa6;
+      --brand-ink:#ffb3c6;
+      --brand-soft:#331e28;
+      --green:#4bd39c;
+      --green-soft:#12291f;
+      --amber:#f2bd6b;
+      --amber-soft:#2a2113;
+      --red:#ff8686;
+      --red-soft:#2c1616;
+      --shadow:0 1px 2px rgba(0,0,0,.35), 0 16px 32px -18px rgba(0,0,0,.8);
+      --shadow-lg:0 2px 8px rgba(0,0,0,.45), 0 26px 52px -26px rgba(0,0,0,.9);
+      color-scheme: dark;
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",Roboto,sans-serif;
+    background:
+      radial-gradient(1100px 520px at 10% -8%, var(--bg-grad-1), transparent 62%),
+      radial-gradient(900px 460px at 92% 2%, var(--bg-grad-2), transparent 58%),
+      var(--bg);
+    color:var(--ink);
+    line-height:1.6;
+    letter-spacing:-0.01em;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{width:100%;max-width:1040px;margin:0 auto;padding:20px 16px 56px}
+  .wrap > *{min-width:0}
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 2px 18px}
+  .brandmark{display:flex;align-items:center;gap:9px;font-weight:800;font-size:14px;letter-spacing:-0.02em;min-width:0}
+  .brandmark .dot{
+    width:26px;height:26px;border-radius:9px;flex:0 0 auto;
+    background:linear-gradient(140deg,var(--brand),#f6a8bd);
+    display:grid;place-items:center;color:#fff;font-size:13px;font-weight:900;
+    box-shadow:0 4px 12px -2px rgba(220,113,142,.55);
+  }
+  .brandmark span.sub{font-weight:600;color:var(--muted);letter-spacing:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pill{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:12px;font-weight:700;color:var(--brand-ink);
+    background:var(--brand-soft);border:1px solid var(--line);
+    padding:6px 11px;border-radius:999px;white-space:nowrap;
+  }
+
+  /* ---------- calculator nav ---------- */
+  .toolnav{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+  .toolnav a{
+    display:inline-flex;align-items:center;font-size:12px;font-weight:750;text-decoration:none;
+    color:var(--ink-2);background:var(--card);border:1px solid var(--line);
+    padding:7px 11px;border-radius:999px;white-space:nowrap;letter-spacing:-0.01em;
+  }
+  .toolnav a:hover{border-color:var(--brand);color:var(--brand-ink)}
+  .toolnav a[aria-current="page"]{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:800}
+
+  header.hero{padding:6px 2px 20px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:7px;
+    font-size:12px;font-weight:800;color:var(--brand-ink);
+    background:var(--brand-soft);border:1px solid var(--line);
+    padding:6px 12px;border-radius:999px;margin-bottom:14px;
+  }
+  h1{
+    font-size:clamp(25px,5.6vw,40px);
+    line-height:1.24;margin:0 0 12px;letter-spacing:-0.035em;font-weight:850;
+    word-break:keep-all;overflow-wrap:break-word;
+  }
+  h1 .accent{
+    background:linear-gradient(100deg,#d3567a 10%,#e08d5a 90%);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:transparent;
+  }
+  @media (prefers-color-scheme: dark){
+    h1 .accent{background-image:linear-gradient(100deg,#ffa9c1,#ffd2a1 90%)}
+  }
+  .lede{margin:0;color:var(--muted);font-size:15px;max-width:60ch;word-break:keep-all}
+  .meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:18px;margin-top:16px;
+  }
+  .card.tight{padding:16px}
+  .card h2{font-size:14.5px;margin:0 0 14px;letter-spacing:-0.02em;font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .card h2 .num{
+    display:inline-grid;place-items:center;width:20px;height:20px;border-radius:7px;flex:0 0 auto;
+    background:var(--brand-soft);color:var(--brand-ink);font-size:11.5px;font-weight:900;
+  }
+  .card h2 .unit{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--muted)}
+  .hint{font-size:12.2px;color:var(--muted)}
+  .note{font-size:11.8px;color:var(--muted);line-height:1.65;margin:10px 0 0}
+
+  /* ---------- inputs ---------- */
+  .fields{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  @media (min-width:700px){ .fields{grid-template-columns:repeat(4,minmax(0,1fr))} }
+  .field{min-width:0}
+  .field.wide{grid-column:1 / -1}
+  .field label{display:block;font-size:11.8px;font-weight:750;color:var(--ink-2);margin-bottom:5px;letter-spacing:-0.01em}
+  .field label .u{color:var(--muted);font-weight:600}
+  .inp{position:relative;display:flex;align-items:center}
+  .inp input{
+    width:100%;min-width:0;
+    font:inherit;font-size:14.5px;font-weight:750;font-variant-numeric:tabular-nums;
+    color:var(--ink);background:var(--card-2);
+    border:1px solid var(--line-strong);border-radius:11px;
+    padding:10px 38px 10px 12px;text-align:right;
+    -moz-appearance:textfield;appearance:textfield;
+    transition:border-color .12s, box-shadow .12s;
+  }
+  .inp input::-webkit-outer-spin-button,
+  .inp input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .inp input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 22%, transparent)}
+  .inp .suf{position:absolute;right:11px;font-size:11.5px;font-weight:800;color:var(--muted);pointer-events:none}
+  select.inp-sel{
+    width:100%;min-width:0;font:inherit;font-size:13px;font-weight:700;color:var(--ink);
+    background:var(--card-2);border:1px solid var(--line-strong);border-radius:11px;padding:10px 10px;
+  }
+  select.inp-sel:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 22%, transparent)}
+
+  /* ---------- spouses ---------- */
+  .spouse-grid{display:grid;gap:12px;grid-template-columns:1fr}
+  @media (min-width:640px){ .spouse-grid{grid-template-columns:1fr 1fr} }
+  .spouse{
+    border:1px solid var(--line);border-radius:14px;background:var(--card-2);padding:13px;min-width:0;
+  }
+  .sp-head{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:13.5px;font-weight:850;letter-spacing:-0.02em}
+  .sp-tag{
+    display:inline-grid;place-items:center;width:24px;height:24px;border-radius:8px;flex:0 0 auto;
+    background:var(--brand);color:#fff;font-size:12px;font-weight:900;
+  }
+  .spouse .field{margin-bottom:9px}
+  .spouse .field:last-of-type{margin-bottom:0}
+  .sp-out{
+    margin-top:10px;padding:9px 10px;border-radius:10px;background:var(--card);border:1px solid var(--line);
+    font-size:11.8px;color:var(--ink-2);line-height:1.55;font-weight:650;
+  }
+  .sp-out b{color:var(--brand-ink);font-weight:850}
+  .sp-out .rate{color:var(--brand-ink);font-weight:850;font-variant-numeric:tabular-nums}
+  .sp-out .warnline{display:block;margin-top:5px;color:var(--amber);font-weight:750}
+
+  /* ---------- family summary ---------- */
+  .famtotal{
+    margin-top:12px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;
+    padding:10px 12px;border-radius:11px;background:var(--brand-soft);border:1px solid var(--line);
+  }
+  .famtotal .k{font-size:12px;font-weight:800;color:var(--brand-ink)}
+  .famtotal .v{font-size:16px;font-weight:850;font-variant-numeric:tabular-nums;color:var(--ink)}
+  .famtotal .d{flex-basis:100%;font-size:11.4px;color:var(--muted);font-weight:600;line-height:1.55}
+
+  /* ---------- summary ---------- */
+  .summary{
+    background:
+      radial-gradient(600px 220px at 100% -30%, color-mix(in srgb,var(--brand) 22%, transparent), transparent 70%),
+      var(--card);
+    border-color:color-mix(in srgb,var(--brand) 32%, var(--line));
+    box-shadow:var(--shadow-lg);
+  }
+  .summary .top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .summary .label{font-size:12px;font-weight:800;color:var(--brand-ink);letter-spacing:-0.01em}
+  .summary .big{
+    font-size:clamp(27px,7.4vw,40px);font-weight:850;letter-spacing:-0.045em;line-height:1.16;
+    font-variant-numeric:tabular-nums;color:var(--ink);overflow-wrap:anywhere;
+  }
+  .summary .big .won{font-size:.5em;font-weight:800;color:var(--muted);margin-left:3px}
+  .summary .permonth{
+    font-size:12px;font-weight:750;color:var(--brand-ink);background:var(--brand-soft);
+    border:1px solid var(--line);border-radius:999px;padding:6px 11px;white-space:nowrap;
+  }
+  .scen{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px}
+  .sc{
+    border:1px solid var(--line);border-radius:12px;background:var(--card-2);padding:10px 9px;min-width:0;
+  }
+  .sc .t{font-size:11px;font-weight:800;color:var(--muted);line-height:1.35;min-height:2.7em}
+  .sc .m{font-size:clamp(14px,4.1vw,18px);font-weight:850;font-variant-numeric:tabular-nums;letter-spacing:-0.03em;margin-top:2px;overflow-wrap:anywhere}
+  .sc .s{font-size:10.8px;color:var(--muted);font-weight:650;margin-top:3px;line-height:1.45;overflow-wrap:anywhere}
+  .sc.win{border-color:color-mix(in srgb,var(--brand) 55%, var(--line));background:var(--brand-soft)}
+  .sc.win .t{color:var(--brand-ink)}
+  .sc.win .m{color:var(--brand-ink)}
+  .sc.win .t::before{content:"✓ ";font-weight:900}
+  .legal{font-size:11.6px;color:var(--muted);margin:12px 0 0;line-height:1.65}
+  .legal b{color:var(--ink-2)}
+
+  /* ---------- result details ---------- */
+  .res{
+    margin-top:6px;display:grid;gap:8px;
+  }
+  .res .r{display:flex;align-items:baseline;gap:8px;font-size:12.6px;min-width:0}
+  .res .r .k{color:var(--muted);font-weight:650;flex:1;min-width:0;overflow-wrap:anywhere}
+  .res .r .v{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink)}
+  .sd{
+    border:1px solid var(--line);border-radius:12px;background:var(--card-2);padding:11px 12px;min-width:0;
+  }
+  .sd.best{border-color:color-mix(in srgb,var(--brand) 45%, var(--line))}
+  .sd-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+  .sd-head b{font-size:12.8px;font-weight:850;letter-spacing:-0.01em}
+  .sd-head .sd-total{font-size:13.5px;font-weight:850;color:var(--brand-ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .sd .alloc{font-size:11.6px;color:var(--muted);margin-top:5px;line-height:1.55;font-weight:600;overflow-wrap:anywhere}
+  .warn{
+    margin-top:10px;font-size:12px;font-weight:700;color:var(--amber);
+    background:var(--amber-soft);border:1px solid color-mix(in srgb,var(--amber) 24%, var(--line));
+    border-radius:10px;padding:9px 11px;line-height:1.6;
+  }
+  .info{
+    margin-top:10px;font-size:12px;font-weight:700;color:var(--green);
+    background:var(--green-soft);border:1px solid color-mix(in srgb,var(--green) 24%, var(--line));
+    border-radius:10px;padding:9px 11px;line-height:1.6;
+  }
+  .info b{font-weight:850}
+
+  /* ---------- prose ---------- */
+  .prose{font-size:13.8px;color:var(--ink-2);word-break:keep-all;overflow-wrap:break-word}
+  .prose h2{font-size:16px;margin:0 0 10px;letter-spacing:-0.025em;font-weight:820;display:block}
+  .prose h3{font-size:13.8px;margin:18px 0 6px;font-weight:800;color:var(--ink)}
+  .prose p{margin:0 0 10px}
+  .prose ul{margin:0 0 10px;padding-left:18px;color:var(--ink-2)}
+  .prose li{margin-bottom:5px}
+  .prose a{color:var(--brand-ink);font-weight:700;text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--brand) 35%, transparent)}
+  .prose a:hover{border-bottom-color:var(--brand)}
+  .tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0 14px;border:1px solid var(--line);border-radius:12px}
+  table{border-collapse:collapse;width:100%;font-size:12.4px;min-width:0}
+  th,td{padding:9px 11px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--card-2);font-weight:800;color:var(--ink);font-size:12px;white-space:nowrap}
+  td{color:var(--ink-2)}
+  tr:last-child th,tr:last-child td{border-bottom:0}
+  td b{color:var(--ink)}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .checklist{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+  .checklist li{
+    display:flex;gap:9px;font-size:12.8px;color:var(--ink-2);line-height:1.6;
+    background:var(--card-2);border:1px solid var(--line);border-radius:11px;padding:10px 12px;
+  }
+  .checklist li .ck{flex:0 0 auto;font-weight:900;color:var(--brand)}
+  .checklist li b{color:var(--ink)}
+  .checklist li.warn-li .ck{color:var(--amber)}
+  details.faq{border:1px solid var(--line);border-radius:12px;background:var(--card-2);margin-bottom:8px;overflow:hidden}
+  details.faq summary{
+    list-style:none;cursor:pointer;padding:12px 14px;font-size:13.2px;font-weight:750;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+  }
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary::after{content:"+";font-size:16px;font-weight:800;color:var(--muted);transition:transform .15s;flex:0 0 auto}
+  details.faq[open] summary::after{transform:rotate(45deg)}
+  details.faq .a{padding:0 14px 13px;font-size:12.8px;color:var(--ink-2);line-height:1.68}
+  .links{display:grid;gap:8px;margin:0 0 4px;padding:0;list-style:none}
+  .links li a{
+    display:flex;align-items:center;gap:8px;justify-content:space-between;
+    border:1px solid var(--line);border-radius:11px;background:var(--card-2);
+    padding:11px 13px;font-size:12.7px;font-weight:750;color:var(--ink);text-decoration:none;
+    border-bottom:1px solid var(--line);
+  }
+  .links li a span.arrow{color:var(--brand);font-weight:900;flex:0 0 auto}
+  .cta{
+    display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;
+    margin-top:16px;padding:16px;border-radius:16px;
+    background:linear-gradient(120deg,var(--brand-soft),color-mix(in srgb,#eaa06a 12%, var(--card)));
+    border:1px solid var(--line);
+  }
+  .cta p{margin:0;font-size:13px;font-weight:750;color:var(--ink);min-width:0}
+  .cta a{
+    display:inline-flex;align-items:center;gap:6px;font-size:12.8px;font-weight:800;text-decoration:none;
+    color:#fff;background:var(--brand);padding:9px 14px;border-radius:10px;white-space:nowrap;
+    box-shadow:0 10px 20px -12px rgba(220,113,142,.95);
+  }
+  footer{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);line-height:1.7}
+  footer p{margin:0 0 4px}
+
+  [hidden]{display:none !important}
+
+  @media (max-width:420px){
+    .wrap{padding:14px 13px 44px}
+    .card{padding:15px;border-radius:16px}
+    .brandmark span.sub{display:none}
+    .topbar{padding-bottom:12px}
+    .fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+    .inp input{font-size:14px;padding-right:34px}
+    .sc{padding:9px 7px}
+    .sc .t{font-size:10.4px}
+    .sc .s{font-size:10px}
+  }
+  @media (prefers-reduced-motion: reduce){ *{transition:none !important;animation:none !important} }
+</style>
+</head>
+<body>
+<noscript><div style="background:#fdf4e3;color:#7a4a06;padding:12px 16px;text-align:center;font-size:13px;font-weight:700;border-bottom:1px solid #f0dcb8">
+  계산 기능을 쓰려면 브라우저의 자바스크립트를 켜 주세요. 아래 기준 표는 스크립트 없이도 보입니다.
+</div></noscript>
+
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="brandmark">
+      <span class="dot">₩</span>
+      <span>햄토리 알뜰 계산기</span>
+      <span class="sub">인적공제 몰아주기</span>
+    </div>
+    <span class="pill">2026년 귀속 기준</span>
+  </div>
+
+  <nav class="toolnav" aria-label="계산기 바로가기">
+    <a href="https://hamtorilab.github.io/">월세 세액공제</a>
+    <a href="https://hamtorilab.github.io/year-end/">연말정산 3종</a>
+    <a href="https://hamtorilab.github.io/dependent/" aria-current="page">인적공제 몰아주기</a>
+    <a href="https://hamtorilab.github.io/refund-33/">3.3% 환급</a>
+  </nav>
+
+  <header class="hero">
+    <span class="eyebrow">👨‍👩‍👧‍👦 12월 31일 기준 부양가족으로 판정해요</span>
+    <h1>맞벌이 부양가족 인적공제,<br><span class="accent">누구에게 몰아줄까?</span></h1>
+    <p class="lede">배우자 A·B의 연봉(또는 과세표준 구간)과 부양가족 구성만 넣으면
+      <b>A에게 몰아줄 때 · B에게 몰아줄 때 · 나눌 때</b>의 예상 절세액을 나란히 비교하고, 최대 몇 만 원 차이인지 바로 알려드려요.</p>
+    <div class="meta-row">
+      <span class="pill">소득세법 제50조·제51조·제53조</span>
+      <span class="pill">지방소득세 10% 포함</span>
+      <span class="pill">2026-12-20 기준</span>
+    </div>
+  </header>
+
+  <!-- ================= SUMMARY ================= -->
+  <div class="card summary" id="summaryCard" aria-live="polite">
+    <div class="top">
+      <div style="min-width:0">
+        <div class="label">몰아주기로 더 아끼는 세금 (가장 유리한 방법과의 차이)</div>
+        <div class="big" id="diffBig">0원</div>
+      </div>
+      <span class="permonth" id="bestBadge">A에게 몰아주기 유리</span>
+    </div>
+    <div class="scen">
+      <div class="sc" id="scA">
+        <div class="t">A에게 몰아줄 때</div>
+        <div class="m" id="scAM">0원</div>
+        <div class="s" id="scAS">A 0원 · B 0원</div>
+      </div>
+      <div class="sc" id="scB">
+        <div class="t">B에게 몰아줄 때</div>
+        <div class="m" id="scBM">0원</div>
+        <div class="s" id="scBS">A 0원 · B 0원</div>
+      </div>
+      <div class="sc" id="scSplit">
+        <div class="t">나눌 때 (최적 분배)</div>
+        <div class="m" id="scSM">0원</div>
+        <div class="s" id="scSS">A 0원 · B 0원</div>
+      </div>
+    </div>
+    <p class="legal" id="summaryLegal">부양가족을 넣으면 세 가지 방법의 절세액을 비교해 드려요.
+      절세액은 <b>인적공제액 × 한계세율 × 1.1(지방소득세)</b>을 누진구간에 맞춰 정확히 계산한 값이에요.</p>
+  </div>
+
+  <!-- ================= 0. 배우자 소득 ================= -->
+  <div class="card">
+    <h2><span class="num">0</span>배우자 A·B 소득 <span class="unit">연봉 또는 과세표준 구간</span></h2>
+    <div class="spouse-grid">
+      <div class="spouse">
+        <div class="sp-head"><span class="sp-tag">A</span>배우자 A</div>
+        <div class="field">
+          <label for="aMode">계산 방식</label>
+          <select class="inp-sel" id="aMode">
+            <option value="salary">연봉(총급여)으로 자동 계산</option>
+            <option value="bracket">과세표준 구간 직접 선택</option>
+          </select>
+        </div>
+        <div class="field" id="aSalaryField">
+          <label for="aSalary">총급여 (연봉) <span class="u">비과세 제외</span></label>
+          <div class="inp"><input id="aSalary" type="number" min="0" step="100" inputmode="numeric" value="8500"><span class="suf">만원</span></div>
+        </div>
+        <div class="field" id="aBracketField" hidden>
+          <label for="aBracket">과세표준 구간</label>
+          <select class="inp-sel" id="aBracket">
+            <option value="0">1,400만 원 이하 · 6% (지방세 포함 6.6%)</option>
+            <option value="1">1,400~5,000만 원 · 15% (16.5%)</option>
+            <option value="2" selected>5,000~8,800만 원 · 24% (26.4%)</option>
+            <option value="3">8,800만~1억 5,000만 · 35% (38.5%)</option>
+            <option value="4">1억 5,000만~3억 · 38% (41.8%)</option>
+            <option value="5">3억~5억 · 40% (44%)</option>
+            <option value="6">5억~10억 · 42% (46.2%)</option>
+            <option value="7">10억 원 초과 · 45% (49.5%)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="aPersonal">본인 추가공제 <span class="u">종합소득금액 3,000만 이하</span></label>
+          <select class="inp-sel" id="aPersonal">
+            <option value="none" selected>없음</option>
+            <option value="female">부녀자 50만 원 (여성)</option>
+            <option value="single">한부모 100만 원 (배우자 없이 자녀 부양)</option>
+          </select>
+        </div>
+        <div class="sp-out" id="aOut">추정 과세표준 0만 원 · 한계세율 6% (지방세 포함 6.6%)</div>
+      </div>
+
+      <div class="spouse">
+        <div class="sp-head"><span class="sp-tag">B</span>배우자 B</div>
+        <div class="field">
+          <label for="bMode">계산 방식</label>
+          <select class="inp-sel" id="bMode">
+            <option value="salary">연봉(총급여)으로 자동 계산</option>
+            <option value="bracket">과세표준 구간 직접 선택</option>
+          </select>
+        </div>
+        <div class="field" id="bSalaryField">
+          <label for="bSalary">총급여 (연봉) <span class="u">비과세 제외</span></label>
+          <div class="inp"><input id="bSalary" type="number" min="0" step="100" inputmode="numeric" value="4000"><span class="suf">만원</span></div>
+        </div>
+        <div class="field" id="bBracketField" hidden>
+          <label for="bBracket">과세표준 구간</label>
+          <select class="inp-sel" id="bBracket">
+            <option value="0">1,400만 원 이하 · 6% (지방세 포함 6.6%)</option>
+            <option value="1" selected>1,400~5,000만 원 · 15% (16.5%)</option>
+            <option value="2">5,000~8,800만 원 · 24% (26.4%)</option>
+            <option value="3">8,800만~1억 5,000만 · 35% (38.5%)</option>
+            <option value="4">1억 5,000만~3억 · 38% (41.8%)</option>
+            <option value="5">3억~5억 · 40% (44%)</option>
+            <option value="6">5억~10억 · 42% (46.2%)</option>
+            <option value="7">10억 원 초과 · 45% (49.5%)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="bPersonal">본인 추가공제 <span class="u">종합소득금액 3,000만 이하</span></label>
+          <select class="inp-sel" id="bPersonal">
+            <option value="none" selected>없음</option>
+            <option value="female">부녀자 50만 원 (여성)</option>
+            <option value="single">한부모 100만 원 (배우자 없이 자녀 부양)</option>
+          </select>
+        </div>
+        <div class="sp-out" id="bOut">추정 과세표준 0만 원 · 한계세율 6% (지방세 포함 6.6%)</div>
+      </div>
+    </div>
+    <p class="note">연봉 자동 계산은 <b>근로소득공제 + 4대보험료 약 9% + 본인 기본공제 150만 원</b>만 뺀 과세표준 추정치예요.
+      부양가족 기본공제는 아래에서 따로 더해요. 정확한 과세표준을 알면 오른쪽에서 <b>구간 직접 선택</b>을 쓰면 돼요.</p>
+  </div>
+
+  <!-- ================= 1. 부양가족 구성 ================= -->
+  <div class="card">
+    <h2><span class="num">1</span>부양가족 구성 <span class="unit">A·B가 나눠 가질 공통 부양가족</span></h2>
+    <div class="fields">
+      <div class="field">
+        <label for="parent60">부모님 <span class="u">만 60~69세 · 1명당 150만</span></label>
+        <div class="inp"><input id="parent60" type="number" min="0" max="4" step="1" inputmode="numeric" value="0"><span class="suf">명</span></div>
+      </div>
+      <div class="field">
+        <label for="parent70">부모님 <span class="u">만 70세 이상 · 1명당 250만</span></label>
+        <div class="inp"><input id="parent70" type="number" min="0" max="4" step="1" inputmode="numeric" value="1"><span class="suf">명</span></div>
+      </div>
+      <div class="field">
+        <label for="children">자녀 <span class="u">만 20세 이하 · 1명당 150만</span></label>
+        <div class="inp"><input id="children" type="number" min="0" max="5" step="1" inputmode="numeric" value="1"><span class="suf">명</span></div>
+      </div>
+      <div class="field">
+        <label for="disabled">장애인 <span class="u">위 부양가족 중 · 1명당 +200만</span></label>
+        <div class="inp"><input id="disabled" type="number" min="0" max="4" step="1" inputmode="numeric" value="0"><span class="suf">명</span></div>
+      </div>
+    </div>
+    <div class="famtotal">
+      <span class="k">부양가족 인적공제 합계</span>
+      <span class="v" id="famTotal">0만 원</span>
+      <span class="d" id="famDetail">부모님(만 70세 이상) 250만 원 · 경로우대 100만 원 포함</span>
+    </div>
+    <p class="note"><b>만 70세 이상</b> 부모님은 기본 150만 원 + 경로우대 100만 원 = 250만 원을 <b>한 칸(250만)</b>으로 넣어 주세요.
+      <b>장애인</b> 칸에는 위 부모님·자녀 칸에 이미 들어 있는 가족 중 장애인 수만큼 적으면 1명당 200만 원이 그 사람 공제에 더해져요.
+      나이 요건은 2026년 중 60세·70세·20세가 되는 날이 하루라도 있으면 충족돼요(부모님은 1966년생까지).</p>
+  </div>
+
+  <!-- ================= 2. 시나리오 상세 ================= -->
+  <div class="card">
+    <h2><span class="num">2</span>시나리오별 상세 <span class="unit">지방소득세 10% 포함</span></h2>
+    <div class="res" id="detailRes"></div>
+    <div id="detailWarn"></div>
+  </div>
+
+  <!-- ================= 3. 맞벌이 주의사항 & 기준 ================= -->
+  <div class="card prose">
+    <h2>⚠️ 맞벌이 주의사항 — 이것만은 꼭 확인하세요</h2>
+    <ul class="checklist">
+      <li><span class="ck">①</span><span><b>부양가족 요건</b> — 나이(직계존속 만 60세 이상, 직계비속 만 20세 이하), 소득(연간 <b>소득금액 100만 원 이하</b>, 근로소득만 있으면 <b>총급여 500만 원 이하</b>), 생계를 같이 하는 세대 구성원이어야 해요. 한 사람은 한 명만 공제받을 수 있어요.</span></li>
+      <li><span class="ck">②</span><span><b>배우자 기본공제</b> — 맞벌이로 배우자 총급여가 500만 원(소득금액 100만 원)을 넘으면 서로 부양가족으로 못 올려요.</span></li>
+      <li><span class="ck">③</span><span><b>부양가족을 올린 사람이 카드·의료비·교육비·보험료·기부금 공제도 같이 챙겨야 해요.</b> 잘못 올린 부양가족은 인적공제뿐 아니라 그 사람 관련 공제까지 모두 못 받아요(소득기준을 넘긴 부양가족의 교육비·의료비만 예외).</span></li>
+      <li><span class="ck">④</span><span><b>판정 기준일은 2026년 12월 31일</b>이에요. 연중 사망한 사람은 사망일 전날, 장애가 치유된 사람은 치유일 전날 기준으로 판정해요.</span></li>
+      <li class="warn-li"><span class="ck">⑤</span><span><b>2027년 1월 1일 시행 개정안은 2026년 귀속에 적용되지 않아요.</b> 2026-12-02 국회를 통과한 개정안은 소득요건을 <b>소득금액 300만 원·총급여 750만 원</b>으로 넓히지만, 2027년 귀속(2028년 초 연말정산)부터예요. 이번 연말정산에 새 기준을 쓰면 과다공제예요.</span></li>
+    </ul>
+
+    <h3>자녀세액공제 안내 (2026년 귀속)</h3>
+    <div class="info" id="childCreditInfo">자녀를 넣으면 자녀세액공제 참고 금액이 여기에 표시돼요.</div>
+    <p style="margin-top:10px;font-size:12.6px;color:var(--muted)">자녀세액공제는 소득공제가 아니라 <b>산출세액에서 바로 빼 주는 세액공제</b>예요.
+      2026년 귀속 대상은 <b>9세 이상</b>(2006~2016년생, 2017년생은 제외) 자녀이고, 1명 25만 원 · 2명 55만 원 · 3명 이상 55만 원 + 40만 원×(n−2)이에요.
+      2026년에 출산·입양한 자녀가 있으면 첫째 30만·둘째 50만·셋째 이상 70만 원이 따로 붙어요.
+      자녀의 기본공제를 올린 쪽이 자녀세액공제도 함께 받으니, 몰아줄 때 같이 챙겨 주세요.</p>
+
+    <h3>한계세율별 인적공제 절세액 (2026년 귀속)</h3>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr><th>과세표준</th><th>세율</th><th class="num">지방세 포함<br>한계세율</th><th class="num">150만 원<br>(기본공제)</th><th class="num">250만 원<br>(70세 부모)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1,400만 원 이하</td><td>6%</td><td class="num">6.6%</td><td class="num">9만 9,000원</td><td class="num">16만 5,000원</td></tr>
+          <tr><td>1,400~5,000만 원</td><td>15%</td><td class="num">16.5%</td><td class="num">24만 7,500원</td><td class="num">41만 2,500원</td></tr>
+          <tr><td>5,000~8,800만 원</td><td>24%</td><td class="num">26.4%</td><td class="num">39만 6,000원</td><td class="num">66만 원</td></tr>
+          <tr><td>8,800만~1억 5,000만 원</td><td>35%</td><td class="num">38.5%</td><td class="num">57만 7,500원</td><td class="num">96만 2,500원</td></tr>
+          <tr><td>1억 5,000만~3억 원</td><td>38%</td><td class="num">41.8%</td><td class="num">62만 7,000원</td><td class="num">104만 5,000원</td></tr>
+          <tr><td>3억~5억 원</td><td>40%</td><td class="num">44%</td><td class="num">66만 원</td><td class="num">110만 원</td></tr>
+          <tr><td>5억~10억 원</td><td>42%</td><td class="num">46.2%</td><td class="num">69만 3,000원</td><td class="num">115만 5,000원</td></tr>
+          <tr><td>10억 원 초과</td><td>45%</td><td class="num">49.5%</td><td class="num">74만 2,500원</td><td class="num">123만 7,500원</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">지방소득세 10%를 더한 금액이에요. 공제액이 구간 경계를 넘으면 아래 구간 세율이 적용돼 실제 절세액은 표보다 조금 작아질 수 있어요(계산기는 누진구간을 그대로 반영해요).</p>
+
+    <h3>많이 묻는 질문</h3>
+    <details class="faq">
+      <summary>맞벌이 부부가 같은 자녀를 둘 다 기본공제에 올릴 수 있나요?</summary>
+      <div class="a">안 돼요. 자녀 한 명은 한 사람만 기본공제로 올릴 수 있어요. 세율이 높은 쪽이 올려야 절세액이 커요.
+        예를 들어 150만 원 공제는 6% 구간에서 9만 9,000원, 24% 구간에서 39만 6,000원(지방세 포함) 줄어들어요.</div>
+    </details>
+    <details class="faq">
+      <summary>맞벌이인데 배우자를 부양가족으로 올릴 수 있나요?</summary>
+      <div class="a">배우자의 소득금액이 100만 원(근로소득만 있으면 총급여 500만 원) 이하여야 해요. 맞벌이로 그 기준을 넘으면 서로 올릴 수 없어요.</div>
+    </details>
+    <details class="faq">
+      <summary>부모님이 따로 사시는데 기본공제를 받을 수 있나요?</summary>
+      <div class="a">주거 형편에 따라 별거해도 생계를 같이 하는 것으로 봐요. 만 60세 이상(1966년생까지)과 소득 요건을 갖추면 받을 수 있고, 형제자매 중 한 명만 받을 수 있어요.</div>
+    </details>
+    <details class="faq">
+      <summary>부녀자·한부모 공제는 맞벌이도 받을 수 있나요?</summary>
+      <div class="a">종합소득금액 3,000만 원 이하인 여성(부녀자 50만 원)이나, 배우자 없이 자녀를 부양하는 한부모(100만 원)가 대상이에요.
+        둘 다 해당되면 한부모 100만 원만 적용돼요. 부녀자 공제의 3,000만 원은 총급여가 아니라 근로소득공제 등을 뺀 종합소득금액 기준이에요.</div>
+    </details>
+    <details class="faq">
+      <summary>2027년 개정안(소득금액 300만 원·총급여 750만 원)을 올해 쓸 수 있나요?</summary>
+      <div class="a">아니요. 2026-12-02 국회를 통과한 개정안은 2027년 1월 1일 시행이라 2027년 귀속(2028년 초 연말정산)부터 적용돼요.
+        2026년 귀속은 소득금액 100만 원·총급여 500만 원 기준 그대로 계산하세요.</div>
+    </details>
+
+    <h3>같이 보면 좋은 글</h3>
+    <ul class="links">
+      <li><a href="https://euding.tistory.com/33" target="_blank" rel="noopener">2026년 귀속 연말정산 부양가족 인적공제 — 기본공제 150만 원·추가공제 4종과 맞벌이 세율별 절세 계산 <span class="arrow">→</span></a></li>
+      <li><a href="https://euding.tistory.com/25" target="_blank" rel="noopener">연말정산 의료비 세액공제 — 3% 문턱·실손 차감 완전 정리 <span class="arrow">→</span></a></li>
+      <li><a href="https://euding.tistory.com/31" target="_blank" rel="noopener">2026년 귀속 연말정산 교육비 세액공제 <span class="arrow">→</span></a></li>
+      <li><a href="https://euding.tistory.com/18" target="_blank" rel="noopener">2026년 귀속 월세 세액공제 — 총급여 8,000만 원·공제율 15%/17% 정리 <span class="arrow">→</span></a></li>
+      <li><a href="https://hamtorilab.github.io/" target="_blank" rel="noopener">월세 세액공제 계산기 — 2026 vs 2027 개정안 비교 <span class="arrow">→</span></a></li>
+      <li><a href="https://hamtorilab.github.io/year-end/" target="_blank" rel="noopener">2026 연말정산 3종 환급 시뮬레이터 — 의료비·신용카드·청약 한 번에 계산 <span class="arrow">→</span></a></li>
+    </ul>
+  </div>
+
+  <div class="cta">
+    <p>의료비·신용카드·주택청약 공제까지 한 번에 정리하고 싶다면?</p>
+    <a href="https://hamtorilab.github.io/year-end/">연말정산 3종 환급 시뮬레이터 →</a>
+  </div>
+
+  <footer>
+    <p><b>이 계산기는 참고용입니다.</b> 소득세법 제50조(기본공제)·제51조(추가공제)·제53조(인적공제 종합한도)·제55조(세율),
+      소득세법 제59조의2(자녀세액공제, 2026-04-21 법률 제21548호 반영), 국세청 연말정산 안내를 2026-12-20 기준으로 확인해 만들었어요.
+      2026-12-02 국회를 통과한 개정안(소득금액 300만 원·총급여 750만 원)은 2027-01-01 시행으로 2026년 귀속에는 적용되지 않아요.
+      실제 공제액은 회사 연말정산과 국세청 심사로 확정됩니다.</p>
+    <p>볼빵빵 햄토리의 알뜰살뜰 기록 · 문의 euding486@gmail.com</p>
+  </footer>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "2026 연말정산 맞벌이·부양가족 인적공제 절세 계산기",
+  "url": "https://hamtorilab.github.io/dependent/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko-KR",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "2026년 귀속 연말정산 맞벌이 부부의 부양가족 인적공제를 A에게 몰아줄 때, B에게 몰아줄 때, 나눌 때로 비교해 예상 절세액과 최대 차이를 계산합니다.",
+  "featureList": [
+    "배우자 A·B 연봉 또는 과세표준 구간별 한계세율(지방소득세 10% 포함) 계산",
+    "부모님(60~69세/70세 이상 경로우대)·자녀·장애인·부녀자·한부모 인적공제 반영",
+    "A에게 몰아주기·B에게 몰아주기·최적 분배 3가지 시나리오 절세액 비교",
+    "맞벌이 부양가족 요건과 2027년 개정안 미적용 안내"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"맞벌이 부부가 같은 자녀를 둘 다 기본공제에 올릴 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"안 됩니다. 자녀 한 명은 한 사람만 기본공제로 올릴 수 있고, 세율이 높은 쪽이 올려야 절세액이 큽니다. 150만 원 공제는 6% 구간에서 9만 9,000원, 24% 구간에서 39만 6,000원(지방소득세 포함) 줄어듭니다."}},
+    {"@type":"Question","name":"맞벌이인데 배우자를 부양가족으로 올릴 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"배우자의 소득금액이 100만 원(근로소득만 있으면 총급여 500만 원) 이하여야 합니다. 맞벌이로 그 기준을 넘으면 서로 부양가족으로 올릴 수 없습니다."}},
+    {"@type":"Question","name":"부모님이 따로 사시는데 기본공제를 받을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"주거 형편에 따라 별거해도 생계를 같이 하는 것으로 봅니다. 만 60세 이상(1966년생까지)과 소득 요건을 갖추면 받을 수 있고, 형제자매 중 한 명만 받을 수 있습니다."}},
+    {"@type":"Question","name":"2027년 개정안(소득금액 300만 원·총급여 750만 원)을 2026년 귀속에 쓸 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 2026년 12월 2일 국회를 통과한 개정안은 2027년 1월 1일 시행이라 2027년 귀속(2028년 초 연말정산)부터 적용됩니다. 2026년 귀속은 소득금액 100만 원·총급여 500만 원 기준입니다."}},
+    {"@type":"Question","name":"부녀자·한부모 공제는 맞벌이도 받을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"종합소득금액 3,000만 원 이하인 여성(부녀자 50만 원)이나 배우자 없이 자녀를 부양하는 한부모(100만 원)가 대상입니다. 둘 다 해당되면 한부모 100만 원만 적용됩니다."}}
+  ]
+}
+</script>
+
+<script>
+/* @calc-core-start */
+var DC = (function () {
+  "use strict";
+  var MAN = 10000; // 1만 원(원 단위)
+
+  function clampNum(v) {
+    var n = typeof v === "number" ? v : parseFloat(String(v == null ? "" : v).replace(/[^0-9.]/g, ""));
+    if (!isFinite(n) || n < 0) { return 0; }
+    return n;
+  }
+  function clampInt(v, lo, hi) {
+    var n;
+    if (typeof v === "number") { n = Math.floor(v); }
+    else { n = parseInt(String(v == null ? "" : v).replace(/[^0-9]/g, ""), 10); }
+    if (!isFinite(n)) { n = 0; }
+    if (n < lo) { n = lo; }
+    if (n > hi) { n = hi; }
+    return n;
+  }
+
+  // 근로소득공제 (소득세법 제47조) — 원 단위
+  function earnedDeduction(salary) {
+    var d;
+    if (salary <= 0) { return 0; }
+    if (salary <= 500 * MAN) { d = salary * 0.7; }
+    else if (salary <= 1500 * MAN) { d = 350 * MAN + (salary - 500 * MAN) * 0.4; }
+    else if (salary <= 4500 * MAN) { d = 750 * MAN + (salary - 1500 * MAN) * 0.15; }
+    else if (salary <= 10000 * MAN) { d = 1200 * MAN + (salary - 4500 * MAN) * 0.05; }
+    else { d = 1475 * MAN + (salary - 10000 * MAN) * 0.02; }
+    return Math.min(d, 2000 * MAN);
+  }
+
+  // 과세표준 구간 (소득세법 제55조): [상한(만원), 세율, 누진공제(만원)]
+  var BRACKETS = [
+    [1400, 0.06, 0],
+    [5000, 0.15, 126],
+    [8800, 0.24, 576],
+    [15000, 0.35, 1544],
+    [30000, 0.38, 1994],
+    [50000, 0.40, 2594],
+    [100000, 0.42, 3594],
+    [Infinity, 0.45, 6594]
+  ];
+  // 구간 직접 선택 시 대표 과세표준(만원): 각 구간 상한, 최고구간은 10억 500만 원
+  var BRACKET_REP = [1400, 5000, 8800, 15000, 30000, 50000, 100000, 105000];
+
+  function taxOf(taxable) {
+    if (taxable <= 0) { return 0; }
+    var m = taxable / MAN;
+    for (var i = 0; i < BRACKETS.length; i++) {
+      if (m <= BRACKETS[i][0]) {
+        return Math.max(0, taxable * BRACKETS[i][1] - BRACKETS[i][2] * MAN);
+      }
+    }
+    return 0;
+  }
+
+  function bracketIndex(taxable) {
+    var m = Math.max(0, taxable) / MAN;
+    for (var i = 0; i < BRACKETS.length; i++) {
+      if (m <= BRACKETS[i][0]) { return i; }
+    }
+    return BRACKETS.length - 1;
+  }
+
+  function bracketRate(taxable) {
+    return BRACKETS[bracketIndex(taxable)][1];
+  }
+
+  // 부양가족 공제 전 과세표준 추정: 총급여 - 근로소득공제 - 4대보험 약 9% - 본인 기본공제 150만 원
+  function estimateTaxable(salary) {
+    if (salary <= 0) { return 0; }
+    return Math.max(0, salary - earnedDeduction(salary) - salary * 0.09 - 150 * MAN);
+  }
+
+  // 근로소득금액 = 총급여 - 근로소득공제 (부녀자·한부모 공제 종합소득금액 3,000만 원 요건 판정용)
+  function earnedIncome(salary) {
+    return Math.max(0, salary - earnedDeduction(salary));
+  }
+
+  // 부양가족 공제 항목 목록 (부양가족 1명 = 항목 1개)
+  function dependentItems(o) {
+    o = o || {};
+    var items = [];
+    var p60 = clampInt(o.parent60, 0, 4);
+    var p70 = clampInt(o.parent70, 0, 4);
+    var ch = clampInt(o.children, 0, 5);
+    var dis = clampInt(o.disabled, 0, 4);
+    var i;
+    for (i = 0; i < p60; i++) { items.push({ kind: "parent60", label: "부모님(만 60~69세)", amount: 150 * MAN, disabled: false }); }
+    for (i = 0; i < p70; i++) { items.push({ kind: "parent70", label: "부모님(만 70세 이상)", amount: 250 * MAN, disabled: false }); }
+    for (i = 0; i < ch; i++) { items.push({ kind: "child", label: "자녀(만 20세 이하)", amount: 150 * MAN, disabled: false }); }
+    // 장애인 추가공제 200만 원: 기본공제 대상자 중 장애인 수만큼(최대 부양가족 수) 앞 항목에 더함
+    var d = Math.min(dis, items.length);
+    for (i = 0; i < d; i++) {
+      items[i].amount += 200 * MAN;
+      items[i].disabled = true;
+    }
+    return items;
+  }
+
+  function itemsTotal(items) {
+    var t = 0;
+    for (var i = 0; i < items.length; i++) { t += items[i].amount; }
+    return t;
+  }
+
+  // 한부모 100만 원 / 부녀자 50만 원 (한부모·부녀자 중복 시 한부모만)
+  var PERSONAL = { none: 0, female: 50 * MAN, single: 100 * MAN };
+  function personalCredit(kind) {
+    return Object.prototype.hasOwnProperty.call(PERSONAL, kind) ? PERSONAL[kind] : 0;
+  }
+
+  // 부녀자·한부모 공제 요건: 종합소득금액 3,000만 원 이하
+  function personalEligible(kind, mode, salary, bracketIdx) {
+    if (!kind || kind === "none") { return false; }
+    if (mode === "salary") {
+      return earnedIncome(salary) <= 3000 * MAN;
+    }
+    // 구간 직접 선택: 24% 이상 구간(과세표준 5,000만 원 초과)은 종합소득금액도 3,000만 원 초과가 확실
+    return clampInt(bracketIdx, 0, 7) <= 1;
+  }
+
+  // 세금 감소분 (지방소득세 10% 포함) — 누진구간·산출세액 0원 한도 반영
+  function saving(taxable, deduction) {
+    var d = Math.max(0, deduction);
+    if (taxable <= 0 || d <= 0) { return 0; }
+    var after = Math.max(0, taxable - d);
+    return (taxOf(taxable) - taxOf(after)) * 1.1;
+  }
+
+  // 자녀세액공제 (2026년 귀속 9세 이상 자녀 기준) — 참고 안내용
+  function childTaxCredit(n) {
+    var c = clampInt(n, 0, 9);
+    if (c <= 0) { return 0; }
+    if (c === 1) { return 25 * MAN; }
+    if (c === 2) { return 55 * MAN; }
+    return (55 + 40 * (c - 2)) * MAN;
+  }
+
+  function resolveSpouse(sp) {
+    sp = sp || {};
+    var mode = sp.mode === "bracket" ? "bracket" : "salary";
+    var salary = clampNum(sp.salary);
+    var bidx = clampInt(sp.bracket, 0, 7);
+    var taxable = (mode === "bracket") ? (BRACKET_REP[bidx] * MAN) : estimateTaxable(salary);
+    var pKind = Object.prototype.hasOwnProperty.call(PERSONAL, sp.personal) ? sp.personal : "none";
+    var pEligible = personalEligible(pKind, mode, salary, bidx);
+    var pSelected = personalCredit(pKind);
+    var pAmount = pEligible ? pSelected : 0;
+    return {
+      mode: mode,
+      salary: salary,
+      bracket: bidx,
+      taxable: taxable,
+      rate: bracketRate(taxable),
+      bracketIdx: bracketIndex(taxable),
+      personalKind: pKind,
+      personalSelected: pSelected,
+      personalEligible: pEligible,
+      personal: pAmount,
+      personalDropped: pSelected - pAmount
+    };
+  }
+
+  function simulate(o) {
+    o = o || {};
+    var A = resolveSpouse(o.a);
+    var B = resolveSpouse(o.b);
+    var items = dependentItems(o);
+    var n = items.length;
+    var totalItems = itemsTotal(items);
+
+    // 1) A에게 몰아줄 때
+    var aDedA = totalItems + A.personal;
+    var aDedB = B.personal;
+    var aSaveA = saving(A.taxable, aDedA);
+    var aSaveB = saving(B.taxable, aDedB);
+    var allToA = {
+      dedA: aDedA, dedB: aDedB, saveA: aSaveA, saveB: aSaveB, total: aSaveA + aSaveB,
+      allocA: items.map(function () { return true; })
+    };
+
+    // 2) B에게 몰아줄 때
+    var bDedA = A.personal;
+    var bDedB = totalItems + B.personal;
+    var bSaveA = saving(A.taxable, bDedA);
+    var bSaveB = saving(B.taxable, bDedB);
+    var allToB = {
+      dedA: bDedA, dedB: bDedB, saveA: bSaveA, saveB: bSaveB, total: bSaveA + bSaveB,
+      allocA: items.map(function () { return false; })
+    };
+
+    // 3) 최적 분배 — 부양가족 1명씩 A/B에 배분(2^n 완전 탐색). 동률이면 A·B 공제액이 균형에 가까운 쪽
+    var best = null;
+    var masks = Math.pow(2, n);
+    for (var mask = 0; mask < masks; mask++) {
+      var dA = A.personal, dB = B.personal;
+      for (var i = 0; i < n; i++) {
+        if (mask & (1 << i)) { dA += items[i].amount; } else { dB += items[i].amount; }
+      }
+      var sA = saving(A.taxable, dA);
+      var sB = saving(B.taxable, dB);
+      var tot = sA + sB;
+      if (best === null ||
+          tot > best.total + 1e-6 ||
+          (Math.abs(tot - best.total) <= 1e-6 && Math.abs(dA - dB) < Math.abs(best.dedA - best.dedB) - 1e-6)) {
+        best = { mask: mask, dedA: dA, dedB: dB, saveA: sA, saveB: sB, total: tot };
+      }
+    }
+    var split = {
+      mask: best.mask,
+      dedA: best.dedA, dedB: best.dedB,
+      saveA: best.saveA, saveB: best.saveB, total: best.total,
+      allocA: items.map(function (it, idx) { return !!(best.mask & (1 << idx)); })
+    };
+
+    var maxTotal = Math.max(allToA.total, allToB.total, split.total);
+    var minTotal = Math.min(allToA.total, allToB.total, split.total);
+    var diff = maxTotal - minTotal;
+
+    // 허용오차 1원
+    var winA = allToA.total >= maxTotal - 1;
+    var winB = allToB.total >= maxTotal - 1;
+    var winSplit = split.total >= maxTotal - 1;
+
+    var bestWho;
+    if (winA && !winB) { bestWho = "A"; }
+    else if (winB && !winA) { bestWho = "B"; }
+    else if (winA && winB) { bestWho = "same"; }
+    else { bestWho = "split"; }
+    if (totalItems === 0 && A.personal === 0 && B.personal === 0) { bestWho = "none"; }
+
+    var capped = (allToA.dedA > A.taxable && A.taxable > 0) ||
+                 (allToB.dedB > B.taxable && B.taxable > 0) ||
+                 (split.dedA > A.taxable && A.taxable > 0) ||
+                 (split.dedB > B.taxable && B.taxable > 0);
+
+    return {
+      A: A, B: B,
+      items: items,
+      itemsTotal: totalItems,
+      childCount: clampInt(o.children, 0, 5),
+      childCredit: childTaxCredit(o.children),
+      allToA: allToA, allToB: allToB, split: split,
+      maxTotal: maxTotal, minTotal: minTotal, diff: diff,
+      winA: winA, winB: winB, winSplit: winSplit,
+      bestWho: bestWho, capped: capped
+    };
+  }
+
+  return {
+    MAN: MAN,
+    BRACKETS: BRACKETS,
+    BRACKET_REP: BRACKET_REP,
+    clampNum: clampNum,
+    clampInt: clampInt,
+    earnedDeduction: earnedDeduction,
+    earnedIncome: earnedIncome,
+    taxOf: taxOf,
+    bracketIndex: bracketIndex,
+    bracketRate: bracketRate,
+    estimateTaxable: estimateTaxable,
+    dependentItems: dependentItems,
+    itemsTotal: itemsTotal,
+    personalCredit: personalCredit,
+    personalEligible: personalEligible,
+    saving: saving,
+    childTaxCredit: childTaxCredit,
+    resolveSpouse: resolveSpouse,
+    simulate: simulate
+  };
+})();
+/* @calc-core-end */
+</script>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var MAN = 10000;
+
+  function n(id) {
+    var el = $(id);
+    if (!el) { return 0; }
+    return DC.clampNum(el.value) * MAN; // 입력은 만원 단위
+  }
+  function cnt(id, max) {
+    var el = $(id);
+    if (!el) { return 0; }
+    return DC.clampInt(el.value, 0, max);
+  }
+
+  // 절세액 표시: 만 원 단위, 소수 둘째 자리까지(끝자리 0 제거)
+  function fmtSave(won) {
+    var v = Math.round(won / MAN * 100) / 100;
+    if (v <= 0) { return "0원"; }
+    var s = v.toFixed(2).replace(/\.?0+$/, "");
+    return s + "만 원";
+  }
+  // 공제액 표시: 정수 만 원
+  function fmtMan(won) {
+    var v = Math.round(won / MAN);
+    return v.toLocaleString("ko-KR") + "만 원";
+  }
+  function localPct(rate) {
+    return Math.round(rate * 1100) / 10; // 0.24 -> 26.4
+  }
+  function rateText(rate) {
+    return Math.round(rate * 100) + "% (지방세 포함 " + localPct(rate) + "%)";
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+
+  function collect() {
+    function spouse(prefix) {
+      var mode = $(prefix + "Mode").value === "bracket" ? "bracket" : "salary";
+      return {
+        mode: mode,
+        salary: n(prefix + "Salary"),
+        bracket: parseInt($(prefix + "Bracket").value, 10) || 0,
+        personal: $(prefix + "Personal").value
+      };
+    }
+    return {
+      a: spouse("a"),
+      b: spouse("b"),
+      parent60: cnt("parent60", 4),
+      parent70: cnt("parent70", 4),
+      children: cnt("children", 5),
+      disabled: cnt("disabled", 4)
+    };
+  }
+
+  function spouseOut(sp) {
+    var txt = (sp.mode === "bracket" ? "구간 기준 과세표준 " : "추정 과세표준 ") +
+      fmtMan(sp.taxable) + " · 한계세율 <span class=\"rate\">" + rateText(sp.rate) + "</span>";
+    if (sp.personalDropped > 0) {
+      txt += "<span class=\"warnline\">종합소득금액이 3,000만 원을 넘어 본인 추가공제(" +
+        fmtMan(sp.personalDropped) + ")는 적용하지 않았어요.</span>";
+    } else if (sp.personalEligible && sp.personal > 0) {
+      txt += "<br>본인 추가공제 " + fmtMan(sp.personal) + " 반영";
+    }
+    return txt;
+  }
+
+  function allocLabels(items, allocA, wantA, personalLabel) {
+    var parts = [];
+    for (var i = 0; i < items.length; i++) {
+      if (!!allocA[i] === wantA) {
+        parts.push(items[i].label + (items[i].disabled ? " + 장애인" : "") + " " + fmtMan(items[i].amount));
+      }
+    }
+    if (personalLabel) { parts.push(personalLabel); }
+    return parts.length ? parts.join(" + ") : "공제 없음";
+  }
+
+  function scenarioBlock(opts) {
+    var html = "";
+    html += '<div class="sd' + (opts.best ? " best" : "") + '">';
+    html += '<div class="sd-head"><b>' + opts.title + '</b><span class="sd-total">합계 ' + fmtSave(opts.total) + '</span></div>';
+    html += '<div class="res">';
+    opts.rows.forEach(function (r) {
+      html += '<div class="r"><span class="k">' + r.who + ' · 인적공제 ' + fmtMan(r.ded) +
+        ' (한계세율 ' + Math.round(r.spouse.rate * 100) + '%, 지방세 포함 ' + localPct(r.spouse.rate) + '%)</span><span class="v">' +
+        fmtSave(r.save) + '</span></div>';
+    });
+    html += '</div>';
+    html += '<div class="alloc">' + esc(opts.allocTxt) + '</div>';
+    html += '</div>';
+    return html;
+  }
+
+  function render(s) {
+    // 0) 배우자 카드
+    $("aSalaryField").hidden = s.A.mode !== "salary";
+    $("aBracketField").hidden = s.A.mode !== "bracket";
+    $("bSalaryField").hidden = s.B.mode !== "salary";
+    $("bBracketField").hidden = s.B.mode !== "bracket";
+    $("aOut").innerHTML = spouseOut(s.A);
+    $("bOut").innerHTML = spouseOut(s.B);
+
+    // 1) 부양가족 합계
+    $("famTotal").textContent = fmtMan(s.itemsTotal);
+    if (s.items.length === 0) {
+      $("famDetail").textContent = "부양가족을 1명 이상 넣으면 인적공제가 계산돼요.";
+    } else {
+      var list = s.items.map(function (it) {
+        return it.label + (it.disabled ? " + 장애인" : "") + " " + fmtMan(it.amount);
+      }).join(" · ");
+      var disCount = s.items.filter(function (it) { return it.disabled; }).length;
+      $("famDetail").textContent = list;
+    }
+
+    // 2) 요약 카드
+    $("diffBig").textContent = fmtSave(s.diff);
+    var badge = $("bestBadge");
+    if (s.bestWho === "none") { badge.textContent = "부양가족을 넣어 주세요"; }
+    else if (s.bestWho === "A") { badge.textContent = "A에게 몰아주기 유리"; }
+    else if (s.bestWho === "B") { badge.textContent = "B에게 몰아주기 유리"; }
+    else if (s.bestWho === "same") { badge.textContent = "어느 쪽이든 차이 없어요"; }
+    else { badge.textContent = "나눌 때가 가장 유리해요"; }
+
+    $("scAM").textContent = fmtSave(s.allToA.total);
+    $("scAS").textContent = "A " + fmtSave(s.allToA.saveA) + " · B " + fmtSave(s.allToA.saveB);
+    $("scBM").textContent = fmtSave(s.allToB.total);
+    $("scBS").textContent = "A " + fmtSave(s.allToB.saveA) + " · B " + fmtSave(s.allToB.saveB);
+    $("scSM").textContent = fmtSave(s.split.total);
+    $("scSS").textContent = "A " + fmtSave(s.split.saveA) + " · B " + fmtSave(s.split.saveB);
+
+    $("scA").classList.toggle("win", s.winA && s.bestWho !== "none");
+    $("scB").classList.toggle("win", s.winB && s.bestWho !== "none");
+    $("scSplit").classList.toggle("win", s.winSplit && s.bestWho !== "none");
+
+    var legal = "";
+    if (s.bestWho === "none") {
+      legal = "부양가족을 넣으면 세 가지 방법의 절세액을 비교해 드려요. 절세액은 <b>인적공제액 × 한계세율 × 1.1(지방소득세)</b>을 누진구간에 맞춰 계산해요.";
+    } else if (s.bestWho === "same") {
+      legal = "두 분의 한계세율이 같아 <b>누가 올려도 절세액이 같아요</b>(차이 " + fmtSave(s.diff) + "). 부양가족을 올린 사람이 카드·의료비·교육비 공제도 같이 챙기세요.";
+    } else if (s.bestWho === "A") {
+      legal = "A의 한계세율(" + rateText(s.A.rate) + ")이 더 높아 <b>A에게 몰아줄 때 " + fmtSave(s.allToA.total) + "</b> 돌려받아요. B에게 몰아주면 " + fmtSave(s.allToB.total) + "으로 <b>" + fmtSave(s.diff) + " 차이</b>가 나요.";
+    } else if (s.bestWho === "B") {
+      legal = "B의 한계세율(" + rateText(s.B.rate) + ")이 더 높아 <b>B에게 몰아줄 때 " + fmtSave(s.allToB.total) + "</b> 돌려받아요. A에게 몰아주면 " + fmtSave(s.allToA.total) + "으로 <b>" + fmtSave(s.diff) + " 차이</b>가 나요.";
+    } else {
+      legal = "최적 분배(나눌 때)로 <b>" + fmtSave(s.split.total) + "</b> 돌려받아요. 가장 불리한 방법과는 <b>" + fmtSave(s.diff) + " 차이</b>가 나요.";
+    }
+    legal += " 절세액은 지방소득세 10%를 포함하고, 공제액이 과세표준을 넘으면 산출세액(0원) 한도까지만 계산했어요.";
+    $("summaryLegal").innerHTML = legal;
+
+    // 3) 시나리오 상세
+    var aPersonalLabel = s.A.personal > 0 ? "본인 추가공제 " + fmtMan(s.A.personal) : "";
+    var bPersonalLabel = s.B.personal > 0 ? "본인 추가공제 " + fmtMan(s.B.personal) : "";
+    var detail = "";
+    detail += scenarioBlock({
+      title: "① A에게 몰아줄 때", total: s.allToA.total,
+      rows: [
+        { who: "A", spouse: s.A, ded: s.allToA.dedA, save: s.allToA.saveA },
+        { who: "B", spouse: s.B, ded: s.allToA.dedB, save: s.allToA.saveB }
+      ],
+      allocTxt: "A: " + allocLabels(s.items, s.allToA.allocA, true, aPersonalLabel) +
+        "  |  B: " + allocLabels(s.items, s.allToA.allocA, false, bPersonalLabel),
+      best: s.winA && s.bestWho !== "none"
+    });
+    detail += scenarioBlock({
+      title: "② B에게 몰아줄 때", total: s.allToB.total,
+      rows: [
+        { who: "A", spouse: s.A, ded: s.allToB.dedA, save: s.allToB.saveA },
+        { who: "B", spouse: s.B, ded: s.allToB.dedB, save: s.allToB.saveB }
+      ],
+      allocTxt: "A: " + allocLabels(s.items, s.allToB.allocA, true, aPersonalLabel) +
+        "  |  B: " + allocLabels(s.items, s.allToB.allocA, false, bPersonalLabel),
+      best: s.winB && s.bestWho !== "none"
+    });
+    detail += scenarioBlock({
+      title: "③ 나눌 때 (최적 분배)", total: s.split.total,
+      rows: [
+        { who: "A", spouse: s.A, ded: s.split.dedA, save: s.split.saveA },
+        { who: "B", spouse: s.B, ded: s.split.dedB, save: s.split.saveB }
+      ],
+      allocTxt: "A: " + allocLabels(s.items, s.split.allocA, true, aPersonalLabel) +
+        "  |  B: " + allocLabels(s.items, s.split.allocA, false, bPersonalLabel),
+      best: s.winSplit && s.bestWho !== "none"
+    });
+    $("detailRes").innerHTML = detail;
+
+    var warnHtml = "";
+    if (s.capped) {
+      warnHtml += '<div class="warn">인적공제가 과세표준을 넘는 경우가 있어요. 세금은 0원 밑으로 내려가지 않아서 공제 초과분만큼 절세 효과가 줄어들어요.</div>';
+    }
+    if (s.A.taxable <= 0 && s.A.mode === "salary" && s.A.salary > 0) {
+      warnHtml += '<div class="warn">배우자 A는 추정 과세표준이 0원이에요. 총급여가 낮으면 공제해도 돌려받을 세금이 없어요.</div>';
+    }
+    if (s.B.taxable <= 0 && s.B.mode === "salary" && s.B.salary > 0) {
+      warnHtml += '<div class="warn">배우자 B는 추정 과세표준이 0원이에요. 총급여가 낮으면 공제해도 돌려받을 세금이 없어요.</div>';
+    }
+    $("detailWarn").innerHTML = warnHtml;
+
+    // 4) 자녀세액공제 안내
+    var cc = $("childCreditInfo");
+    if (s.childCount <= 0) {
+      cc.innerHTML = "자녀를 <b>1명 이상</b> 넣으면 2026년 귀속 자녀세액공제 참고 금액이 여기에 표시돼요(9세 이상 자녀 기준).";
+    } else if (s.childCount === 1) {
+      cc.innerHTML = "자녀 <b>1명</b>이 9세 이상(2006~2016년생)이면 자녀세액공제는 소득세 <b>" +
+        fmtMan(s.childCredit) + "</b>, 지방소득세 포함 <b>" + fmtSave(s.childCredit * 1.1) +
+        "</b>이에요. 기본공제를 올린 쪽이 함께 받아요.";
+    } else {
+      cc.innerHTML = "자녀 <b>" + s.childCount + "명</b>이 모두 9세 이상(2006~2016년생)이면 자녀세액공제는 소득세 <b>" +
+        fmtMan(s.childCredit) + "</b>, 지방소득세 포함 <b>" + fmtSave(s.childCredit * 1.1) +
+        "</b>이에요. 기본공제를 올린 쪽이 함께 받아요.";
+    }
+
+    window.__lastSim = s;
+  }
+
+  function run() {
+    var o = collect();
+    var s = DC.simulate(o);
+    render(s);
+  }
+
+  var ids = ["aMode", "aSalary", "aBracket", "aPersonal",
+    "bMode", "bSalary", "bBracket", "bPersonal",
+    "parent60", "parent70", "children", "disabled"];
+  ids.forEach(function (id) {
+    var el = $(id);
+    if (!el) { return; }
+    el.addEventListener("input", run);
+    el.addEventListener("change", run);
+  });
+
+  run();
+})();
+</script>
+</body>
+</html>
