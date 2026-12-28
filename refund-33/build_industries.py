@@ -258,7 +258,7 @@ def build_ld(c, ind, page_url, title, desc, faqs):
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "햄토리 알뜰 계산기", "item": BASE + "/"},
+            {"@type": "ListItem", "position": 1, "name": "볼빵빵 햄토리", "item": BASE + "/"},
             {"@type": "ListItem", "position": 2, "name": "3.3% 세금 환급 계산기", "item": HUB_URL},
             {"@type": "ListItem", "position": 3, "name": c["short"], "item": page_url},
         ],
